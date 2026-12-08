@@ -17,6 +17,8 @@ import { CATEGORIES } from '../../data/catalog';
 import { COMPANY_INFO, CERTIFICATIONS_LIST } from '../../data/company';
 import { PageView } from '../../types';
 import { Logo } from '../common/Logo';
+import { SITE_CONFIG, isCategorySlugEnabled } from '../../config/siteConfig';
+import { SALT_CATEGORIES } from '../../data/saltCatalog';
 
 interface FooterProps {
   onNavigate: (page: PageView, categorySlug?: string) => void;
@@ -109,7 +111,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
 
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Utility Home Exports is a government-registered Pakistani export corporation led by CEO Nafees Arshad, delivering authentic Himalayan Pink Salt, fresh agricultural produce, and precision surgical &amp; dental instruments to premier international buyers worldwide.
+              {SITE_CONFIG.isSaltOnlyMode
+                ? 'Utility Home Exports is a government-registered Pakistani export corporation led by CEO Nafees Arshad, supplying authentic Khewra Himalayan Pink Salt, Snow White Salt, Black Salt (Kala Namak), Animal Lick Salt, Crafted Salt Lamps, and Spa & Specialty Salt worldwide.'
+                : 'Utility Home Exports is a government-registered Pakistani export corporation led by CEO Nafees Arshad, delivering authentic Himalayan Pink Salt, fresh agricultural produce, and precision surgical & dental instruments to premier international buyers worldwide.'}
             </p>
 
             {/* Official Compliance Details */}
@@ -177,44 +181,69 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* 3 Core Export Categories Column */}
+          {/* Export Categories Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-4">
-              3 Core Export Divisions
+              {SITE_CONFIG.isSaltOnlyMode ? 'Salt Export Categories' : 'Core Export Divisions'}
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              {CATEGORIES.map((cat, idx) => (
-                <li key={cat.id}>
-                  <button
-                    onClick={() => {
-                      if (cat.slug === 'fresh-vegetables') {
-                        onNavigate('vegetables');
-                      } else {
-                        onNavigate('category', cat.slug);
-                      }
-                    }}
-                    className="text-slate-400 hover:text-orange-400 transition-colors text-left flex items-center justify-between w-full group cursor-pointer"
-                  >
-                    <span className="group-hover:translate-x-0.5 transition-transform">
-                      {cat.title}
-                    </span>
-                    <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-950/80 px-1.5 py-0.5 rounded">
-                      0{idx + 1}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {SITE_CONFIG.isSaltOnlyMode ? (
+              <ul className="space-y-2.5 text-sm">
+                {SALT_CATEGORIES.map((sc, idx) => (
+                  <li key={sc.id}>
+                    <button
+                      onClick={() => {
+                        onNavigate('category', 'himalayan-pink-salt');
+                        setTimeout(() => {
+                          document.getElementById('salt-catalog')?.scrollIntoView({ behavior: 'smooth' });
+                        }, 120);
+                      }}
+                      className="text-slate-400 hover:text-orange-400 transition-colors text-left flex items-center justify-between w-full group cursor-pointer"
+                    >
+                      <span className="group-hover:translate-x-0.5 transition-transform text-xs sm:text-sm">
+                        {sc.label}
+                      </span>
+                      <span className="text-[10px] text-slate-500 font-mono">
+                        0{idx + 1}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="space-y-2.5 text-sm">
+                {CATEGORIES.filter((cat) => isCategorySlugEnabled(cat.slug)).map((cat, idx) => (
+                  <li key={cat.id}>
+                    <button
+                      onClick={() => {
+                        if (cat.slug === 'fresh-vegetables') {
+                          onNavigate('vegetables');
+                        } else {
+                          onNavigate('category', cat.slug);
+                        }
+                      }}
+                      className="text-slate-400 hover:text-orange-400 transition-colors text-left flex items-center justify-between w-full group cursor-pointer"
+                    >
+                      <span className="group-hover:translate-x-0.5 transition-transform">
+                        {cat.title}
+                      </span>
+                      <span className="text-[10px] text-emerald-400 font-semibold font-mono">
+                        0{idx + 1}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-6 pt-4 border-t border-slate-800">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-2">
-                Key Product Highlights
+                Origin &amp; Specifications
               </span>
               <ul className="space-y-1.5 text-xs text-slate-400">
-                <li>· Himalayan Salt Lamps, Tiles &amp; Edible Salt</li>
-                <li>· NARC-G1 Garlic, Ginger, Turnips &amp; Chillies</li>
-                <li>· Tungsten Needle Holders &amp; Surgical Tools</li>
-                <li>· Orthopedic &amp; Dental Extraction Kits</li>
+                <li>· Khewra Salt Mine, Punjab, Pakistan</li>
+                <li>· 36 Standardized Export SKUs (SL-01 to SL-36)</li>
+                <li>· Custom OEM &amp; Private Label Packaging</li>
+                <li>· Bulk 25kg / 50kg / 1 MT FIBC Bags</li>
               </ul>
             </div>
           </div>
@@ -239,7 +268,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('logistics')} 
                   className="hover:text-white transition-colors text-left flex items-center gap-1 group cursor-pointer"
                 >
-                  <span>20ft &amp; 40ft Reefer Container Stuffing</span>
+                  <span>20ft &amp; 40ft Container Stuffing</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
               </li>
@@ -248,7 +277,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('logistics')} 
                   className="hover:text-white transition-colors text-left flex items-center gap-1 group cursor-pointer"
                 >
-                  <span>Clean B/L, COA, Phytosanitary &amp; COO</span>
+                  <span>Clean B/L, COA &amp; Certificate of Origin</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
               </li>
@@ -339,11 +368,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <span>·</span>
               <span className="text-slate-300">ISO 22000 (HACCP)</span>
               <span>·</span>
-              <span className="text-slate-300">ISO 13485:2016</span>
-              <span>·</span>
               <span className="text-slate-300">US FDA Registered Facility</span>
               <span>·</span>
-              <span className="text-slate-300">DPP Phytosanitary</span>
+              <span className="text-slate-300">SGS Pre-Shipment Verified</span>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <span>© {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved. Head Office: Jhelum, Pakistan.</span>

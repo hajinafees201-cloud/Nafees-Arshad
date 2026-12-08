@@ -24,12 +24,17 @@ import { Check, CheckCircle2 } from 'lucide-react';
 import { WhatsAppFloatingButton } from './components/common/WhatsAppFloatingButton';
 import { CustomerReviewsSection } from './components/home/CustomerReviewsSection';
 import { SEO } from './components/common/SEO';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, isCategorySlugEnabled } from './config/siteConfig';
+import { SaltCatalogItem } from './data/saltCatalog';
+import { SaltSpecificationModal } from './components/catalog/SaltSpecificationModal';
 
 const getStateFromPath = (pathname: string): { page: PageView; slug: string } => {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
 
   if (cleanPath === '/fresh-vegetables' || cleanPath === '/vegetables') {
-    return { page: 'vegetables', slug: 'fresh-vegetables' };
+    return ENABLE_VEGETABLES
+      ? { page: 'vegetables', slug: 'fresh-vegetables' }
+      : { page: 'home', slug: 'himalayan-pink-salt' };
   }
   if (cleanPath === '/about') {
     return { page: 'about', slug: 'himalayan-pink-salt' };
@@ -43,11 +48,13 @@ const getStateFromPath = (pathname: string): { page: PageView; slug: string } =>
   if (cleanPath === '/contact') {
     return { page: 'contact', slug: 'himalayan-pink-salt' };
   }
-  if (cleanPath === '/himalayan-pink-salt') {
+  if (cleanPath === '/himalayan-pink-salt' || cleanPath === '/salt-catalog') {
     return { page: 'category', slug: 'himalayan-pink-salt' };
   }
-  if (cleanPath === '/surgical-dental-instruments') {
-    return { page: 'category', slug: 'surgical-dental-instruments' };
+  if (cleanPath === '/surgical-dental-instruments' || cleanPath === '/surgical-instruments') {
+    return ENABLE_SURGICAL
+      ? { page: 'category', slug: 'surgical-instruments' }
+      : { page: 'home', slug: 'himalayan-pink-salt' };
   }
 
   return { page: 'home', slug: 'himalayan-pink-salt' };
@@ -55,10 +62,11 @@ const getStateFromPath = (pathname: string): { page: PageView; slug: string } =>
 
 const getPathForNavigation = (page: PageView, categorySlug?: string): string => {
   if (categorySlug === 'fresh-vegetables' || page === 'vegetables') {
-    return '/fresh-vegetables';
+    return ENABLE_VEGETABLES ? '/fresh-vegetables' : '/himalayan-pink-salt';
   }
   if (page === 'category') {
-    return `/${categorySlug || 'himalayan-pink-salt'}`;
+    const slug = categorySlug || 'himalayan-pink-salt';
+    return isCategorySlugEnabled(slug) ? `/${slug}` : '/himalayan-pink-salt';
   }
   if (page === 'home') {
     return '/';
@@ -87,6 +95,7 @@ export default function App() {
   ]);
   const [isRfqDrawerOpen, setIsRfqDrawerOpen] = useState<boolean>(false);
   const [productForSpec, setProductForSpec] = useState<ProductVariant | null>(null);
+  const [selectedSaltItem, setSelectedSaltItem] = useState<SaltCatalogItem | null>(null);
 
   // Notification toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -117,6 +126,26 @@ export default function App() {
   };
 
   const handleNavigate = (page: PageView, categorySlug?: string) => {
+    if ((categorySlug === 'fresh-vegetables' || page === 'vegetables') && !ENABLE_VEGETABLES) {
+      if (window.location.pathname !== '/himalayan-pink-salt') {
+        window.history.pushState({}, '', '/himalayan-pink-salt');
+      }
+      setSelectedCategorySlug('himalayan-pink-salt');
+      setCurrentPage('category');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (page === 'category' && categorySlug && !isCategorySlugEnabled(categorySlug)) {
+      if (window.location.pathname !== '/himalayan-pink-salt') {
+        window.history.pushState({}, '', '/himalayan-pink-salt');
+      }
+      setSelectedCategorySlug('himalayan-pink-salt');
+      setCurrentPage('category');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     const targetPath = getPathForNavigation(page, categorySlug);
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
@@ -133,6 +162,39 @@ export default function App() {
     }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddSaltItemToCart = (item: SaltCatalogItem) => {
+    setRfqItems((prev) => {
+      const existing = prev.find((i) => i.variantId === item.id);
+      if (existing) {
+        return prev.map((i) =>
+          i.variantId === item.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      }
+      return [
+        ...prev,
+        {
+          variantId: item.id,
+          variantName: `${item.id} — ${item.name}`,
+          categoryName: item.category,
+          hsCode: item.hsCode,
+          quantity: 1,
+          unit: '20ft FCL Containers',
+          packagingPreference: item.brandPackaging,
+          targetIncoterm: 'CIF',
+        },
+      ];
+    });
+    showToast(`Added ${item.id} — ${item.name} to RFQ Cart`);
+  };
+
+  const handleInquireSaltItem = (item: SaltCatalogItem) => {
+    setContactPrefill({
+      product: `${item.id} — ${item.name}`,
+      volume: `MOQ: ${item.moq}`,
+    });
+    handleNavigate('contact');
   };
 
   const handleAddToCart = (product: ProductVariant) => {
@@ -244,6 +306,8 @@ export default function App() {
             <FeaturedCategories
               onNavigate={handleNavigate}
               onOpenQuickRfq={(prod) => handleHeroQuickRfq(prod)}
+              onSelectSaltItem={(item) => setSelectedSaltItem(item)}
+              onInquireSaltItem={handleInquireSaltItem}
             />
             <GlobalReachSection
               onNavigate={handleNavigate}
@@ -259,15 +323,17 @@ export default function App() {
 
         {currentPage === 'category' && (
           <CategoryPage
-            categorySlug={selectedCategorySlug}
+            categorySlug={isCategorySlugEnabled(selectedCategorySlug) ? selectedCategorySlug : 'himalayan-pink-salt'}
             onNavigate={handleNavigate}
             onSelectProductForSpec={(prod) => setProductForSpec(prod)}
             onAddToRfq={handleAddToCart}
             onInquireDirectly={handleInquireDirectly}
+            onSelectSaltItem={(item) => setSelectedSaltItem(item)}
+            onInquireSaltItem={handleInquireSaltItem}
           />
         )}
 
-        {currentPage === 'vegetables' && (
+        {ENABLE_VEGETABLES && currentPage === 'vegetables' && (
           <VegetablesPage
             onNavigate={handleNavigate}
             onOpenQuickRfq={handleHeroQuickRfq}
@@ -314,6 +380,14 @@ export default function App() {
         product={productForSpec}
         onClose={() => setProductForSpec(null)}
         onAddToRfq={handleAddToCart}
+      />
+
+      {/* 36-Item Salt Catalog 2-Column Specification Modal */}
+      <SaltSpecificationModal
+        item={selectedSaltItem}
+        onClose={() => setSelectedSaltItem(null)}
+        onInquire={handleInquireSaltItem}
+        onAddToRfq={handleAddSaltItemToCart}
       />
 
       {/* Live WhatsApp Inquiry Floating Button (Bottom Right) */}

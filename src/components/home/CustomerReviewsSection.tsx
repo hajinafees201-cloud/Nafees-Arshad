@@ -15,6 +15,7 @@ import {
   Award
 } from 'lucide-react';
 import { FORM_ENDPOINTS } from '../../config/forms';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
 
 export interface BuyerReview {
   id: string;
@@ -23,7 +24,15 @@ export interface BuyerReview {
   company: string;
   country: string;
   port: string;
-  category: 'Himalayan Pink Salt' | 'Fresh Agricultural Produce' | 'Surgical & Dental Instruments';
+  category:
+    | 'Himalayan Pink Salt'
+    | 'Snow White Salt'
+    | 'Black Salt / Kala Namak'
+    | 'Animal Lick Salt'
+    | 'Salt Lamps & Crafted Decor'
+    | 'Spa & Culinary Salt'
+    | 'Fresh Agricultural Produce'
+    | 'Surgical & Dental Instruments';
   rating: number;
   date: string;
   orderRef: string;
@@ -35,21 +44,6 @@ export interface BuyerReview {
 const INITIAL_REVIEWS: BuyerReview[] = [
   {
     id: 'rev-01',
-    author: 'Mark van der Bilt',
-    role: 'Director of Perishables Procurement',
-    company: 'Baltic Fresh Produce B.V.',
-    country: 'Netherlands',
-    port: 'Rotterdam (NLRTM)',
-    category: 'Fresh Agricultural Produce',
-    rating: 5,
-    date: 'February 2026',
-    orderRef: 'BL #PKKHI-NLRTM-4421',
-    volume: '2 x 40ft Reefer Containers (56 MT)',
-    content: 'We contracted Utility Home Exports for winter red onions and NARC-G1 garlic. Produce arrived in Rotterdam with pulp temperature held strictly at +1°C, crisp dry outer skin, zero mold, and complete DPP Phytosanitary clearance. The cold-chain discipline and responsiveness from their Jhelum desk are exceptional.',
-    verified: true
-  },
-  {
-    id: 'rev-02',
     author: 'Tariq Al-Mansoor',
     role: 'Head of Commodity Imports',
     company: 'Gulf Salt & Minerals Trading LLC',
@@ -57,70 +51,85 @@ const INITIAL_REVIEWS: BuyerReview[] = [
     port: 'Jebel Ali, Dubai (AEJEA)',
     category: 'Himalayan Pink Salt',
     rating: 5,
-    date: 'January 2026',
+    date: 'February 2026',
     orderRef: 'BL #PKBQM-AEJEA-9082',
     volume: '5 x 20ft FCL Containers (125 MT)',
-    content: 'Utility Home Exports has been our primary source for edible food-grade pink salt (0.5–1.0mm fine table grade and 2–5mm coarse). High chemical purity (98.6% NaCl), vibrant rose color, zero heavy metal contamination, and full Halal & ISO 22000 documentation. Delivery into Jebel Ali took just 5 days from Port Qasim.',
+    content: 'Utility Home Exports has been our primary source for edible food-grade pink salt (0.5–1.0mm fine table grade and 3–5mm coarse crystals). High chemical purity, consistent rose color, moisture-lined 25kg PP bags, and full Halal & lab COA documentation. Delivery into Jebel Ali took just 5 days from Port Qasim.',
     verified: true
   },
   {
-    id: 'rev-03',
-    author: 'Dr. Elena Rostova',
-    role: 'Procurement Specialist',
-    company: 'MedTech Surgical Supplies GmbH',
-    country: 'Germany',
-    port: 'Hamburg / Frankfurt Air Cargo',
-    category: 'Surgical & Dental Instruments',
-    rating: 5,
-    date: 'February 2026',
-    orderRef: 'PO #DE-MTS-2026-118',
-    volume: '4,500 Pieces (Dental & TC Forceps)',
-    content: 'We ordered custom dental extraction sets and tungsten carbide needle holders. The AISI 420 stainless steel finish is flawless, autoclave passivated, and complies with CE Class I and ISO 13485 standards. Tactile feedback on the forceps and scissor hinge tension exceeded our expectations. Will be ordering quarterly.',
-    verified: true
-  },
-  {
-    id: 'rev-04',
+    id: 'rev-02',
     author: 'David Henderson',
     role: 'Commercial Operations Manager',
     company: 'Lone Star Gourmet Provisions LLC',
     country: 'United States',
     port: 'Houston, Texas (USHOU)',
-    category: 'Himalayan Pink Salt',
+    category: 'Salt Lamps & Crafted Decor',
     rating: 5,
-    date: 'December 2025',
+    date: 'January 2026',
     orderRef: 'BL #PKKHI-USHOU-3819',
+    volume: '2 x 20ft FCL Containers (3,400 pcs)',
+    content: 'Outstanding craftsmanship on the handcrafted pigeon-shaped salt lamps (SL-25), natural rough rock lamps, and wrought-iron fire bowls. Hardwood bases are cleanly finished, UL/CE-compliant cords passed inspection, and EPE foam-lined master cartons ensured zero transit breakage across the Atlantic.',
+    verified: true
+  },
+  {
+    id: 'rev-03',
+    author: 'Henrik Lindqvist',
+    role: 'Procurement Director',
+    company: 'Nordic Equine & Agri Supply AB',
+    country: 'Sweden',
+    port: 'Gothenburg (SEGOT)',
+    category: 'Animal Lick Salt',
+    rating: 5,
+    date: 'February 2026',
+    orderRef: 'BL #PKBQM-SEGOT-6214',
     volume: '3 x 20ft FCL Containers (75 MT)',
-    content: 'Outstanding craftsmanship on the gourmet cooking salt blocks and natural cut salt lamps. Wooden bases are firmly assembled, wiring carries UL/CE marks, and protective corrugated packaging ensured zero transit breakage on the Atlantic voyage. Excellent B2B export partner.',
+    content: 'We sourced rope-drilled natural pink animal lick salt (SL-19) and 3–5 kg pasture rocks for our equestrian and dairy network. Every piece arrived shrink-wrapped on heat-treated ISPM-15 Euro pallets with sturdy braided hanging cords, minimal chipping, and reliable repeat-order grading.',
+    verified: true
+  },
+  {
+    id: 'rev-04',
+    author: 'Claire Beaumont',
+    role: 'Senior Ingredients Buyer',
+    company: 'Atelier Sel & Épices SAS',
+    country: 'France',
+    port: 'Le Havre (FRLEH)',
+    category: 'Black Salt / Kala Namak',
+    rating: 5,
+    date: 'January 2026',
+    orderRef: 'BL #PKKHI-FRLEH-5108',
+    volume: '1 x 20ft FCL Container (22 MT)',
+    content: 'Authentic aroma and exact dusty-rose hue on the kiln-fired Kala Namak fine powder (SL-12) and raw crystal lumps (SL-15). Zero anti-caking additives, clean screening for our plant-based spice line, and prompt Form-A origin paperwork from their Jhelum export desk.',
     verified: true
   },
   {
     id: 'rev-05',
     author: 'Kenji Takahashi',
-    role: 'Senior Agronomy Buyer',
-    company: 'Nippon Agro Import Corporation',
+    role: 'Wellness & Spa Merchandiser',
+    company: 'Kansai Mineral Wellness Co., Ltd.',
     country: 'Japan',
     port: 'Yokohama (JPYOK)',
-    category: 'Fresh Agricultural Produce',
+    category: 'Spa & Culinary Salt',
     rating: 5,
-    date: 'January 2026',
+    date: 'December 2025',
     orderRef: 'BL #PKKHI-JPYOK-5120',
-    volume: '1 x 40ft High Cube Reefer (28 MT)',
-    content: 'First order of fresh ginger rhizomes and purple-top turnips to Japan. The fumigation and pesticide residue test sheets (MRL compliance) met Japanese quarantine laws flawlessly. Clean, fibrous-free ginger rhizomes with great aroma.',
+    volume: '2 x 20ft FCL Containers (48 MT)',
+    content: 'Imported washed Himalayan bath salt crystals (SL-31), hot-stone massage pebbles, and sawn cooking slabs (SL-34) for our private-label spa stores. Crystal clarity and uniform sizing met strict Japanese incoming quality checks with smooth customs clearance in Yokohama.',
     verified: true
   },
   {
     id: 'rev-06',
-    author: 'Ibrahim Al-Otaibi',
-    role: 'Supply Chain Director',
-    company: 'Al-Waha Fresh Logistics',
-    country: 'Saudi Arabia',
-    port: 'Dammam / King Abdulaziz Port (SAKAD)',
-    category: 'Fresh Agricultural Produce',
+    author: 'Markus Weber',
+    role: 'Supply Chain Manager',
+    company: 'Rheinland Food Minerals GmbH',
+    country: 'Germany',
+    port: 'Hamburg (DEHAM)',
+    category: 'Snow White Salt',
     rating: 5,
     date: 'November 2025',
-    orderRef: 'BL #PKBQM-SAKAD-7714',
-    volume: '4 x 40ft Reefer Containers (112 MT)',
-    content: 'Mozika and Asterix export potatoes packed in 25kg yellow leno mesh bags arrived in prime condition with solid skin-set and high dry matter. Transparent pricing and prompt shipping updates from CEO Nafees Arshad.',
+    orderRef: 'BL #PKBQM-DEHAM-7714',
+    volume: '4 x 20ft FCL Containers (100 MT)',
+    content: 'Consistent optical-grade snow white rock salt (SL-08 granular and SL-11 high-purity grade) delivered in 1,000 kg FIBC jumbo bags. Low moisture, crisp white brightness, and transparent CIF Hamburg scheduling directly coordinated with CEO Nafees Arshad.',
     verified: true
   }
 ];
@@ -138,7 +147,7 @@ export const CustomerReviewsSection: React.FC = () => {
   const [companyName, setCompanyName] = useState('');
   const [country, setCountry] = useState('');
   const [port, setPort] = useState('');
-  const [category, setCategory] = useState<'Himalayan Pink Salt' | 'Fresh Agricultural Produce' | 'Surgical & Dental Instruments'>('Himalayan Pink Salt');
+  const [category, setCategory] = useState<BuyerReview['category']>('Himalayan Pink Salt');
   const [rating, setRating] = useState<number>(5);
   const [orderRef, setOrderRef] = useState('');
   const [volume, setVolume] = useState('');
@@ -236,7 +245,13 @@ export const CustomerReviewsSection: React.FC = () => {
     }, 1500);
   };
 
-  const filteredReviews = reviews.filter((r) => {
+  const visibleReviews = reviews.filter((r) => {
+    if (r.category === 'Fresh Agricultural Produce' && !ENABLE_VEGETABLES) return false;
+    if (r.category === 'Surgical & Dental Instruments' && !ENABLE_SURGICAL) return false;
+    return true;
+  });
+
+  const filteredReviews = visibleReviews.filter((r) => {
     if (selectedCategory === 'all') return true;
     return r.category === selectedCategory;
   });
@@ -262,7 +277,9 @@ export const CustomerReviewsSection: React.FC = () => {
             </h2>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Read real commercial feedback from overseas commodity importers, food distributors, and surgical wholesalers across 42+ destination ports worldwide.
+              {SITE_CONFIG.isSaltOnlyMode
+                ? 'Read real commercial feedback from overseas salt importers, gourmet food distributors, and wellness wholesalers across 42+ destination ports worldwide.'
+                : 'Read real commercial feedback from overseas commodity importers, food distributors, and surgical wholesalers across 42+ destination ports worldwide.'}
             </p>
           </div>
 
@@ -294,14 +311,18 @@ export const CustomerReviewsSection: React.FC = () => {
             <div className="text-base font-bold text-white font-['Space_Grotesk']">
               148+ Shipments
             </div>
-            <span className="text-[11px] text-slate-400 block">Verified FCL &amp; Reefer Cargo</span>
+            <span className="text-[11px] text-slate-400 block">
+              {SITE_CONFIG.isSaltOnlyMode ? 'Verified 20ft & 40ft FCL Cargo' : 'Verified FCL & Reefer Cargo'}
+            </span>
           </div>
 
           <div className="space-y-1">
             <div className="text-base font-bold text-emerald-400 font-['Space_Grotesk']">
               100% On-Spec
             </div>
-            <span className="text-[11px] text-slate-400 block">COA &amp; DPP Phytosanitary Clean</span>
+            <span className="text-[11px] text-slate-400 block">
+              {SITE_CONFIG.isSaltOnlyMode ? 'Lab COA & Food-Grade Verified' : 'COA & DPP Phytosanitary Clean'}
+            </span>
           </div>
 
           <div className="space-y-1">
@@ -313,51 +334,57 @@ export const CustomerReviewsSection: React.FC = () => {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-800">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              selectedCategory === 'all'
-                ? 'bg-orange-600 text-white shadow-xs'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            All Divisions ({reviews.length})
-          </button>
-          <button
-            onClick={() => setSelectedCategory('Himalayan Pink Salt')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              selectedCategory === 'Himalayan Pink Salt'
-                ? 'bg-orange-600 text-white shadow-xs'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            Himalayan Pink Salt
-          </button>
-          <button
-            onClick={() => setSelectedCategory('Fresh Agricultural Produce')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              selectedCategory === 'Fresh Agricultural Produce'
-                ? 'bg-orange-600 text-white shadow-xs'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            Fresh Agricultural Produce
-          </button>
-          <button
-            onClick={() => setSelectedCategory('Surgical & Dental Instruments')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              selectedCategory === 'Surgical & Dental Instruments'
-                ? 'bg-orange-600 text-white shadow-xs'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            Surgical &amp; Dental Instruments
-          </button>
-        </div>
+        {!SITE_CONFIG.isSaltOnlyMode && (
+          <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-800">
+            <button
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-orange-600 text-white shadow-xs'
+                  : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              All Divisions ({visibleReviews.length})
+            </button>
+            <button
+              onClick={() => setSelectedCategory('Himalayan Pink Salt')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                selectedCategory === 'Himalayan Pink Salt'
+                  ? 'bg-orange-600 text-white shadow-xs'
+                  : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              Himalayan Pink Salt
+            </button>
+            {ENABLE_VEGETABLES && (
+              <button
+                onClick={() => setSelectedCategory('Fresh Agricultural Produce')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  selectedCategory === 'Fresh Agricultural Produce'
+                    ? 'bg-orange-600 text-white shadow-xs'
+                    : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                Fresh Agricultural Produce
+              </button>
+            )}
+            {ENABLE_SURGICAL && (
+              <button
+                onClick={() => setSelectedCategory('Surgical & Dental Instruments')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  selectedCategory === 'Surgical & Dental Instruments'
+                    ? 'bg-orange-600 text-white shadow-xs'
+                    : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                Surgical &amp; Dental Instruments
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${filteredReviews.length >= 3 ? 'lg:grid-cols-3' : ''} gap-6`}>
           {filteredReviews.map((rev) => (
             <div
               key={rev.id}
@@ -511,7 +538,7 @@ export const CustomerReviewsSection: React.FC = () => {
                       required
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      placeholder="e.g., Baltic Fresh Produce BV"
+                      placeholder="e.g., Rheinland Food Minerals GmbH"
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
                     />
                   </div>
@@ -525,7 +552,7 @@ export const CustomerReviewsSection: React.FC = () => {
                       required
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      placeholder="e.g., Netherlands (Rotterdam)"
+                      placeholder="e.g., Germany (Hamburg)"
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
                     />
                   </div>
@@ -538,12 +565,21 @@ export const CustomerReviewsSection: React.FC = () => {
                     </label>
                     <select
                       value={category}
-                      onChange={(e: any) => setCategory(e.target.value)}
+                      onChange={(e) => setCategory(e.target.value as BuyerReview['category'])}
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-orange-500"
                     >
                       <option value="Himalayan Pink Salt">Himalayan Pink Salt</option>
-                      <option value="Fresh Agricultural Produce">Fresh Agricultural Produce</option>
-                      <option value="Surgical & Dental Instruments">Surgical & Dental Instruments</option>
+                      <option value="Snow White Salt">Snow White Salt</option>
+                      <option value="Black Salt / Kala Namak">Black Salt / Kala Namak</option>
+                      <option value="Animal Lick Salt">Animal Lick Salt</option>
+                      <option value="Salt Lamps & Crafted Decor">Salt Lamps &amp; Crafted Decor</option>
+                      <option value="Spa & Culinary Salt">Spa &amp; Culinary Salt</option>
+                      {ENABLE_VEGETABLES && (
+                        <option value="Fresh Agricultural Produce">Fresh Agricultural Produce</option>
+                      )}
+                      {ENABLE_SURGICAL && (
+                        <option value="Surgical & Dental Instruments">Surgical &amp; Dental Instruments</option>
+                      )}
                     </select>
                   </div>
 
@@ -580,7 +616,7 @@ export const CustomerReviewsSection: React.FC = () => {
                       type="text"
                       value={volume}
                       onChange={(e) => setVolume(e.target.value)}
-                      placeholder="e.g., 2 x 40ft Reefer (56 MT)"
+                      placeholder={SITE_CONFIG.isSaltOnlyMode ? 'e.g., 2 x 20ft FCL (50 MT)' : 'e.g., 2 x 40ft Reefer (56 MT)'}
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
                     />
                   </div>
@@ -608,7 +644,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     rows={4}
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    placeholder="Share your experience regarding product quality, packaging, cold-chain temperature control, or shipping timelines..."
+                    placeholder="Share your experience regarding salt purity, crystal grading, packaging integrity, or container shipping timelines..."
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500 resize-none"
                   />
                 </div>

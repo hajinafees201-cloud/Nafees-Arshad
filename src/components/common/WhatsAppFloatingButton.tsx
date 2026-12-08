@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO } from '../../data/company';
 import { X, MessageSquare, Send, CheckCircle2 } from 'lucide-react';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
 
 interface WhatsAppFloatingButtonProps {
   currentPage?: string;
@@ -10,9 +11,9 @@ export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ 
   const [isOpen, setIsOpen] = useState(false);
   const [inquiryText, setInquiryText] = useState('');
 
-  const defaultMessage = currentPage === 'vegetables'
+  const defaultMessage = ENABLE_VEGETABLES && currentPage === 'vegetables'
     ? 'Hello Utility Home Exports, I would like to inquire about fresh vegetables & produce export orders.'
-    : 'Hello Utility Home Exports, I would like to discuss a bulk B2B export order and request quotation.';
+    : 'Hello Utility Home Exports, I would like to discuss a bulk B2B Himalayan salt export order and request quotation.';
 
   const cleanPhone = COMPANY_INFO.whatsapp.replace(/\D/g, '');
 
@@ -74,31 +75,53 @@ export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ 
               </span>
               <div className="flex flex-col gap-1.5 text-xs">
                 <button
-                  onClick={() => handleOpenWhatsApp('Inquiry: Need container load pricing for 20ft/40ft FCL Himalayan Pink Salt.')}
+                  onClick={() => handleOpenWhatsApp('Inquiry: Need container load pricing for 20ft/40ft FCL Himalayan Pink Salt (Edible / Bulk).')}
                   className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-amber-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
                 >
-                  <span>🧂 Himalayan Salt FCL Volume Price</span>
+                  <span>Edible Pink, White &amp; Black Salt FCL Price</span>
                   <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
                 </button>
+                {SITE_CONFIG.isSaltOnlyMode && (
+                  <>
+                    <button
+                      onClick={() => handleOpenWhatsApp('Inquiry: Need wholesale pricing for Handcrafted Salt Lamps (including Pigeon Lamp SL-25).')}
+                      className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-rose-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
+                    >
+                      <span>Crafted Salt Lamps &amp; Decor (SL-24–SL-30)</span>
+                      <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                    </button>
+                    <button
+                      onClick={() => handleOpenWhatsApp('Inquiry: Need export pricing for Animal Lick Salt Blocks & Rope Licks (SL-16–SL-23).')}
+                      className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-emerald-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
+                    >
+                      <span>Animal Lick Salt &amp; Blocks (SL-16–SL-23)</span>
+                      <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                    </button>
+                  </>
+                )}
+                {ENABLE_VEGETABLES && (
+                  <button
+                    onClick={() => handleOpenWhatsApp('Inquiry: Fresh Ginger, Garlic, Onions & Vegetables export availability.')}
+                    className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-lime-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Fresh Agricultural Produce &amp; Veg</span>
+                    <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                  </button>
+                )}
+                {ENABLE_SURGICAL && (
+                  <button
+                    onClick={() => handleOpenWhatsApp('Inquiry: Need wholesale export pricing for Dental & Surgical Instruments.')}
+                    className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sky-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Surgical &amp; Dental Instruments</span>
+                    <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                  </button>
+                )}
                 <button
-                  onClick={() => handleOpenWhatsApp('Inquiry: Fresh Ginger, Garlic, Onions & Vegetables export availability.')}
-                  className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-lime-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>🧄 Fresh Agricultural Produce &amp; Veg</span>
-                  <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
-                </button>
-                <button
-                  onClick={() => handleOpenWhatsApp('Inquiry: Need wholesale export pricing for Dental & Surgical Instruments.')}
-                  className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sky-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>✂️ Surgical &amp; Dental Instruments</span>
-                  <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
-                </button>
-                <button
-                  onClick={() => handleOpenWhatsApp('Inquiry: Need OEM private labeling and custom packaging specifications for export.')}
+                  onClick={() => handleOpenWhatsApp('Inquiry: Need OEM private labeling and custom packaging specifications for salt export.')}
                   className="text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-orange-300 text-[11px] transition-colors flex items-center justify-between cursor-pointer"
                 >
-                  <span>📦 OEM Private Label &amp; Packaging</span>
+                  <span>OEM Private Label &amp; Packaging</span>
                   <i className="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
                 </button>
               </div>

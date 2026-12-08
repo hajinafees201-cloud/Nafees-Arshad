@@ -21,6 +21,7 @@ import {
 import { DESTINATION_PORTS } from '../../data/catalog';
 import { COMPANY_INFO } from '../../data/company';
 import { FORM_ENDPOINTS } from '../../config/forms';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
 
 interface ContactRfqPageProps {
   initialProduct?: string;
@@ -90,7 +91,9 @@ export const ContactRfqPage: React.FC<ContactRfqPageProps> = ({
     const timestamp = new Date().toLocaleString();
 
     const payload = {
-      product_category: 'Himalayan Rock Salt & Minerals / Agro Products',
+      product_category: SITE_CONFIG.isSaltOnlyMode
+        ? 'Himalayan Rock Salt & Mineral Products'
+        : 'Himalayan Rock Salt & Minerals / Agro Products',
       product_variant: selectedVariants.join(', '),
       volume: `${volume} ${volumeUnit}`,
       incoterm,
@@ -322,7 +325,15 @@ to ${businessEmail} within 12–24 business hours.
                   className="space-y-8"
                 >
                   {/* Formspree Core Hidden Fields */}
-                  <input type="hidden" name="product_category" value="Himalayan Rock Salt & Minerals / Agro Products" />
+                  <input
+                    type="hidden"
+                    name="product_category"
+                    value={
+                      SITE_CONFIG.isSaltOnlyMode
+                        ? 'Himalayan Rock Salt & Mineral Products'
+                        : 'Himalayan Rock Salt & Minerals / Agro Products'
+                    }
+                  />
                   <input type="hidden" name="product_variant" value={selectedVariants.join(', ')} />
                   <input type="hidden" name="volume" value={`${volume} ${volumeUnit}`} />
                   <input type="hidden" name="shipment_timeline" value={timeline} />
@@ -340,29 +351,42 @@ to ${businessEmail} within 12–24 business hours.
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {[
-                        // 1. Himalayan Pink Salt Products
-                        'Edible Himalayan Pink Salt (Fine Table 0.5-1.0mm)',
-                        'Edible Himalayan Pink Salt (Coarse Grinder 2.5-5.0mm)',
-                        'Handcrafted Himalayan Salt Lamps & Decor (2-10kg)',
-                        'Himalayan Salt Cooking Tiles, Slabs & Bricks',
-                        'Animal & Livestock Salt Lick Blocks (2.5-5kg with Rope)',
-                        'Therapeutic Spa & Bath Pink Crystals',
-                        // 2. Fresh Agricultural Produce
-                        'Fresh Whole White Garlic (NARC-G1 Export Grade)',
-                        'Bold Fresh Ginger Rhizomes (Washed / Unwashed)',
-                        'Fresh Organic Purple-Top Turnips',
-                        'Export Red Onions & Potatoes (Mozika / Asterix)',
-                        'Pungent Green & Red Hot Chillies',
-                        'Fresh Green Okra (Lady Finger / Bhindi)',
-                        'Fresh Bitter Gourd (Karela / Bitter Melon)',
-                        // 3. Surgical & Dental Instruments
-                        'Orthopedic & Dental Extraction Tool Sets',
-                        'Hemostatic Forceps & Artery Clamps (Box-Joint)',
-                        'Surgical Scalpels & Tissue Retractors',
-                        'Tungsten Carbide (TC) Needle Holders',
-                        'Mayo & Metzenbaum Dissecting Scissors'
-                      ].map((item) => {
+                      {Array.from(
+                        new Set([
+                          ...(initialProduct ? [initialProduct] : []),
+                          // 1. Himalayan Salt Products (All 6 Categories)
+                          'Edible Himalayan Pink Salt (Fine Table 0.5-1.0mm)',
+                          'Edible Himalayan Pink Salt (Coarse Grinder 2.5-5.0mm)',
+                          'Snow White Salt (Fine, Coarse, Lumps & Crystal)',
+                          'Black Salt / Kala Namak (Powder, Granules & Lumps)',
+                          'Animal & Livestock Salt Lick Blocks (2.5-5kg with Rope)',
+                          'Handcrafted Himalayan Salt Lamps & Decor (2-10kg)',
+                          'Himalayan Salt Cooking Tiles, Slabs & Bricks',
+                          'Therapeutic Spa, Bath & Specialty Pink Crystals',
+                          // 2. Fresh Agricultural Produce (flag-gated)
+                          ...(ENABLE_VEGETABLES
+                            ? [
+                                'Fresh Whole White Garlic (NARC-G1 Export Grade)',
+                                'Bold Fresh Ginger Rhizomes (Washed / Unwashed)',
+                                'Fresh Organic Purple-Top Turnips',
+                                'Export Red Onions & Potatoes (Mozika / Asterix)',
+                                'Pungent Green & Red Hot Chillies',
+                                'Fresh Green Okra (Lady Finger / Bhindi)',
+                                'Fresh Bitter Gourd (Karela / Bitter Melon)',
+                              ]
+                            : []),
+                          // 3. Surgical & Dental Instruments (flag-gated)
+                          ...(ENABLE_SURGICAL
+                            ? [
+                                'Orthopedic & Dental Extraction Tool Sets',
+                                'Hemostatic Forceps & Artery Clamps (Box-Joint)',
+                                'Surgical Scalpels & Tissue Retractors',
+                                'Tungsten Carbide (TC) Needle Holders',
+                                'Mayo & Metzenbaum Dissecting Scissors',
+                              ]
+                            : []),
+                        ])
+                      ).map((item) => {
                         const isChecked = selectedVariants.includes(item);
                         return (
                           <div

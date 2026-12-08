@@ -25,6 +25,9 @@ import { PinkSaltCatalogModal } from '../catalog/PinkSaltCatalogModal';
 import { SurgicalCatalogModal } from '../catalog/SurgicalCatalogModal';
 import { downloadPinkSaltPdfCatalog } from '../../utils/generatePinkSaltPdf';
 import { downloadSurgicalPdfCatalog } from '../../utils/generateSurgicalPdf';
+import { SaltCatalogItem } from '../../data/saltCatalog';
+import { SaltCatalogSection } from '../catalog/SaltCatalogSection';
+import { ENABLE_SURGICAL, SITE_CONFIG } from '../../config/siteConfig';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -32,6 +35,8 @@ interface CategoryPageProps {
   onSelectProductForSpec: (product: ProductVariant) => void;
   onAddToRfq: (product: ProductVariant) => void;
   onInquireDirectly: (product: ProductVariant) => void;
+  onSelectSaltItem?: (item: SaltCatalogItem) => void;
+  onInquireSaltItem?: (item: SaltCatalogItem) => void;
 }
 
 export const CategoryPage: React.FC<CategoryPageProps> = ({
@@ -39,7 +44,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
   onNavigate,
   onSelectProductForSpec,
   onAddToRfq,
-  onInquireDirectly
+  onInquireDirectly,
+  onSelectSaltItem,
+  onInquireSaltItem
 }) => {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
@@ -179,7 +186,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                 </>
               )}
 
-              {categorySlug === 'surgical-instruments' && (
+              {ENABLE_SURGICAL && categorySlug === 'surgical-instruments' && (
                 <>
                   <button
                     onClick={() => setIsSurgicalCatalogOpen(true)}
@@ -254,7 +261,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
           </div>
         )}
 
-        {categorySlug === 'surgical-instruments' && (
+        {ENABLE_SURGICAL && categorySlug === 'surgical-instruments' && (
           <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-sky-950 text-white rounded-3xl p-6 sm:p-8 border border-sky-800/60 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-900/60 border border-sky-700/80 text-xs font-semibold text-sky-200">
@@ -289,8 +296,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
           </div>
         )}
 
-        {/* If Active Category with Variants (Himalayan Pink Salt / Surgical Instruments) */}
-        {category.variants.length > 0 ? (
+        {/* Full 36-Item Salt Catalog when viewing Himalayan Pink Salt */}
+        {categorySlug === 'himalayan-pink-salt' && onSelectSaltItem && onInquireSaltItem ? (
+          <SaltCatalogSection
+            onSelectItem={onSelectSaltItem}
+            onInquireItem={onInquireSaltItem}
+            compactHeader
+            sectionId="category-salt-catalog"
+          />
+        ) : category.variants.length > 0 ? (
           <div className="space-y-8">
             
             {/* Subcategory Filter Tabs */}
@@ -589,8 +603,14 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                     }`}
                   >
                     <div>
-                      <div className="font-bold">40ft High Cube / Reefer</div>
-                      <div className="text-[10px] opacity-80 font-normal">Produce / Volumetric (26–28 MT)</div>
+                      <div className="font-bold">
+                        {SITE_CONFIG.isSaltOnlyMode ? '40ft High Cube FCL' : '40ft High Cube / Reefer'}
+                      </div>
+                      <div className="text-[10px] opacity-80 font-normal">
+                        {SITE_CONFIG.isSaltOnlyMode
+                          ? 'Salt Lamps / Volumetric (26–28 MT)'
+                          : 'Produce / Volumetric (26–28 MT)'}
+                      </div>
                     </div>
                     {containerSizeType === '40ft' && (
                       <span className="w-2 h-2 rounded-full bg-white shrink-0 ml-2" />
@@ -771,15 +791,17 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
         }}
       />
 
-      <SurgicalCatalogModal
-        isOpen={isSurgicalCatalogOpen}
-        onClose={() => setIsSurgicalCatalogOpen(false)}
-        onInquireDirectly={(prodName) => {
-          const surgCat = CATEGORIES.find((c) => c.slug === 'surgical-instruments') || category;
-          const matched = surgCat.variants.find((v) => v.name === prodName) || surgCat.variants[0];
-          if (matched) onInquireDirectly(matched);
-        }}
-      />
+      {ENABLE_SURGICAL && (
+        <SurgicalCatalogModal
+          isOpen={isSurgicalCatalogOpen}
+          onClose={() => setIsSurgicalCatalogOpen(false)}
+          onInquireDirectly={(prodName) => {
+            const surgCat = CATEGORIES.find((c) => c.slug === 'surgical-instruments') || category;
+            const matched = surgCat.variants.find((v) => v.name === prodName) || surgCat.variants[0];
+            if (matched) onInquireDirectly(matched);
+          }}
+        />
+      )}
 
     </div>
   );

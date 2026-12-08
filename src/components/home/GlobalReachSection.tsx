@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/company';
 import { PageView } from '../../types';
+import { SITE_CONFIG } from '../../config/siteConfig';
 
 interface GlobalReachSectionProps {
   onNavigate: (page: PageView) => void;
@@ -112,7 +113,9 @@ const MAP_PORTS: MapPort[] = [
     x: 608,
     y: 242,
     transitDays: '3–5 Days',
-    primaryCargo: 'Fresh Produce (Onions, Potatoes) & Edible Salt',
+    primaryCargo: SITE_CONFIG.isSaltOnlyMode
+      ? 'Edible Pink & Snow White Salt, Bulk 25kg Sacks'
+      : 'Fresh Produce (Onions, Potatoes) & Edible Salt',
     frequency: 'Tri-Weekly Direct',
     annualTeu: '850+ TEU'
   },
@@ -125,7 +128,9 @@ const MAP_PORTS: MapPort[] = [
     x: 596,
     y: 236,
     transitDays: '6–8 Days',
-    primaryCargo: 'Fresh Vegetables & Handcrafted Salt Lamps',
+    primaryCargo: SITE_CONFIG.isSaltOnlyMode
+      ? 'Halal Food-Grade Salt & Handcrafted Salt Lamps'
+      : 'Fresh Vegetables & Handcrafted Salt Lamps',
     frequency: 'Weekly Direct',
     annualTeu: '390+ TEU'
   },
@@ -138,7 +143,9 @@ const MAP_PORTS: MapPort[] = [
     x: 602,
     y: 240,
     transitDays: '5–7 Days',
-    primaryCargo: 'Fresh Agricultural Produce & Rock Salt',
+    primaryCargo: SITE_CONFIG.isSaltOnlyMode
+      ? 'Gourmet Culinary Rock Salt & Spa Salt Bricks'
+      : 'Fresh Agricultural Produce & Rock Salt',
     frequency: 'Weekly Feeder',
     annualTeu: '210+ TEU'
   },
@@ -192,7 +199,9 @@ const MAP_PORTS: MapPort[] = [
     x: 765,
     y: 295,
     transitDays: '10–14 Days',
-    primaryCargo: 'Transshipment Hub · Salt & Produce',
+    primaryCargo: SITE_CONFIG.isSaltOnlyMode
+      ? 'Transshipment Hub · Bulk & Retail Salt Cargo'
+      : 'Transshipment Hub · Salt & Produce',
     frequency: 'Weekly Direct',
     annualTeu: '520+ TEU'
   },
@@ -245,7 +254,9 @@ const MAP_PORTS: MapPort[] = [
     x: 565,
     y: 385,
     transitDays: '16–20 Days',
-    primaryCargo: 'Agricultural Produce & Bulk Mineral Salt',
+    primaryCargo: SITE_CONFIG.isSaltOnlyMode
+      ? 'Animal Lick Salt Blocks & Bulk Mineral Salt'
+      : 'Agricultural Produce & Bulk Mineral Salt',
     frequency: 'Fortnightly Ocean',
     annualTeu: '160+ TEU'
   }
@@ -641,7 +652,9 @@ export const GlobalReachSection: React.FC<GlobalReachSectionProps> = ({
               </div>
               <h4 className="text-lg font-bold font-['Space_Grotesk'] text-white">Jebel Ali, Dammam, Doha</h4>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Direct short-sea feeder lines. High-velocity shipments of fresh potatoes, onions, chilies, and industrial mineral salt.
+                {SITE_CONFIG.isSaltOnlyMode
+                  ? 'Direct short-sea feeder lines. High-velocity shipments of Halal edible pink & white salt, black salt, and mineral salt blocks.'
+                  : 'Direct short-sea feeder lines. High-velocity shipments of fresh potatoes, onions, chilies, and industrial mineral salt.'}
               </p>
             </div>
             <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400">

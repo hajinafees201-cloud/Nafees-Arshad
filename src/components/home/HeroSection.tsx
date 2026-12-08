@@ -12,6 +12,8 @@ import {
 import { CATEGORIES, DESTINATION_PORTS } from '../../data/catalog';
 import { COMPANY_INFO } from '../../data/company';
 import { PageView } from '../../types';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
+import { SALT_CATALOG_ITEMS, SALT_CATEGORIES } from '../../data/saltCatalog';
 
 interface HeroSectionProps {
   onNavigate: (page: PageView, categorySlug?: string) => void;
@@ -22,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
   onOpenQuickRfq,
 }) => {
-  const [selectedProduct, setSelectedProduct] = useState('Edible Himalayan Pink Salt (Fine & Coarse)');
+  const [selectedProduct, setSelectedProduct] = useState('SL-02 — Himalayan Pink Salt Table Grade (Fine)');
   const [selectedPort, setSelectedPort] = useState(DESTINATION_PORTS[0].name);
   const [volume, setVolume] = useState('1 x 20ft FCL (25 MT)');
 
@@ -41,23 +43,24 @@ CEO & Contact      : ${COMPANY_INFO.ceo}
 Headquarters       : ${COMPANY_INFO.headquarters}
 NTN Registration   : ${COMPANY_INFO.ntn} (FBR & Pakistan Single Window Registered)
 Chamber Membership : ${COMPANY_INFO.chamberOfCommerce}
-Mining & Origins   : Khewra Salt Range, Punjab Agricultural Corridors & Sialkot
-Export Terminals   : Port Qasim (PKBQM), Karachi Port (PKKHI) & Air Freight Hubs
+Mining & Origin    : Khewra Salt Mine, Punjab, Pakistan
+Export Terminals   : Port Qasim (PKBQM), Karachi Port (PKKHI) & Air Freight on Request
 Annual Capacity    : ${COMPANY_INFO.annualExportVolume}
 Destinations       : ${COMPANY_INFO.exportDestinationsCount}
 
-3 CORE EXPORT DIVISIONS:
-1. Himalayan Pink Rock Salt (Edible Crystals, Cooking Tiles, Salt Lamps, Animal Licks, Bath Crystals)
-2. Fresh Agricultural Produce (NARC-G1 Garlic, Ginger, Turnips, Red Onions, Potatoes, Chillies)
-3. Precision Surgical & Dental Instruments (Dental Tool Sets, Forceps, TC Needle Holders, Scissors)
+6 SALT EXPORT CATEGORIES (36 SKUs · SL-01 TO SL-36):
+1. Edible Pink Salt (SL-01 to SL-06)
+2. Snow White Salt (SL-07 to SL-11)
+3. Black Salt / Kala Namak (SL-12 to SL-15)
+4. Animal Lick Salt (SL-16 to SL-23)
+5. Salt Lamps & Crafted Decor (SL-24 to SL-30)
+6. Spa, Wellness & Specialty Salt (SL-31 to SL-36)
 
 QUALITY & AUDIT STANDARDS:
 - Official Halal Certified Facility
 - ISO 9001:2015 (Quality Management System)
 - ISO 22000 & HACCP (Food Safety Management System)
-- ISO 13485:2016 (Medical & Surgical Devices)
 - US FDA Facility Registration Compliant
-- DPP Phytosanitary Export Inspection Certified
 - SGS & Intertek Third-Party Pre-Shipment Inspection Supported
 
 COMMERCIAL TERMS:
@@ -111,29 +114,43 @@ COMMERCIAL TERMS:
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-['Space_Grotesk'] leading-[1.12]">
-              Premier Global Exporter of Authentic <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-300 to-amber-200">
-                Himalayan Minerals
-              </span>, Fresh Produce &amp; Surgical Tools.
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-['Space_Grotesk'] leading-[1.12] text-balance">
+              {SITE_CONFIG.isSaltOnlyMode ? (
+                <>
+                  Direct B2B Exporter of Authentic{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-300 to-amber-200">
+                    Himalayan &amp; Mineral Salt
+                  </span>{' '}
+                  from Khewra, Pakistan.
+                </>
+              ) : (
+                <>
+                  Premier Global Exporter of Authentic{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-300 to-amber-200">
+                    Himalayan Minerals
+                  </span>
+                  {ENABLE_VEGETABLES ? ', Fresh Produce' : ''}
+                  {ENABLE_SURGICAL ? ' & Surgical Tools' : ''}.
+                </>
+              )}
             </h1>
 
             {/* Description */}
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              <strong>Utility Home Exports</strong> (Head Office: Jhelum, Pakistan) connects certified Khewra subterranean mines, fertile agricultural riverbeds, and surgical instrument manufacturing directly to international importers. Supplying 100% pure Himalayan Pink Salt, fresh farm produce, and surgical tools with streamlined FOB/CIF maritime logistics.
+              <strong>Utility Home Exports</strong> (Head Office: Jhelum, Pakistan) sources directly from the Khewra Salt Mine—supplying 36 standardized salt SKUs spanning Edible Pink Salt, Snow White Salt, Black Salt (Kala Namak), Animal Lick Salt, Handcrafted Salt Lamps, and Spa &amp; Industrial grades with FOB, CFR &amp; CIF dispatch.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={() => {
-                  const el = document.getElementById('categories');
+                  const el = document.getElementById('salt-catalog') || document.getElementById('categories');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                   else onNavigate('category', 'himalayan-pink-salt');
                 }}
                 className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
               >
-                <span>Explore 3 Core Divisions</span>
+                <span>Browse 36 Salt Products</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -205,66 +222,32 @@ COMMERCIAL TERMS:
                     onChange={(e) => setSelectedProduct(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                   >
-                    <optgroup label="1. Himalayan Pink Salt Products">
-                      <option value="Edible Himalayan Pink Salt (Fine & Coarse)">
-                        Edible Pink Salt (Fine/Coarse Table Grain) - HS 2501
-                      </option>
-                      <option value="Handcrafted Himalayan Salt Lamps & Decor">
-                        Himalayan Salt Lamps (Natural Rough / Geometric) - HS 9405
-                      </option>
-                      <option value="Himalayan Salt Cooking Tiles, Slabs & Bricks">
-                        Gourmet Salt Cooking Tiles & Searing Slabs - HS 2501
-                      </option>
-                      <option value="Natural Animal & Livestock Salt Lick Blocks">
-                        Livestock Mineral Salt Licks with Hanging Rope - HS 2501
-                      </option>
-                      <option value="Therapeutic Bath, Spa & Cosmetic Pink Salt">
-                        Cosmetic &amp; Spa Pink Bath Salt - HS 3307
-                      </option>
-                    </optgroup>
-                    <optgroup label="2. Fresh Agricultural Produce">
-                      <option value="Fresh Whole White Garlic (NARC-G1 Export Grade)">
-                        Fresh White Garlic (NARC-G1 Bulbs) - HS 0703
-                      </option>
-                      <option value="Fresh Ginger Rhizomes (Export Grade)">
-                        Fresh Ginger Rhizomes (Washed / Unwashed) - HS 0910
-                      </option>
-                      <option value="Fresh Organic Purple-Top Turnips">
-                        Fresh Organic Purple-Top Turnips - HS 0706
-                      </option>
-                      <option value="Premium Red Onions (Export Graded)">
-                        Export Red Onions (Sindh / Punjab) - HS 0703
-                      </option>
-                      <option value="Fresh Export Potatoes (Mozika, Asterix & Lady Rosetta)">
-                        Fresh Potatoes (Mozika / Dutch) - HS 0701
-                      </option>
-                      <option value="Pungent Green & Red Hot Chillies">
-                        Hot Green &amp; Red Chillies - HS 0709
-                      </option>
-                      <option value="Fresh Green Okra (Lady Finger / Bhindi)">
-                        Fresh Green Okra (Bhindi) - HS 0709
-                      </option>
-                      <option value="Fresh Bitter Gourd (Karela / Bitter Melon)">
-                        Fresh Bitter Gourd (Karela) - HS 0709
-                      </option>
-                    </optgroup>
-                    <optgroup label="3. Surgical & Dental Instruments">
-                      <option value="Orthopedic & Dental Extraction Tool Sets">
-                        Orthopedic &amp; Dental Extraction Tool Sets - HS 9018
-                      </option>
-                      <option value="Hemostatic Forceps & Artery Clamps">
-                        Hemostatic Forceps &amp; Artery Clamps - HS 9018
-                      </option>
-                      <option value="Surgical Scalpels, Precision Knives & Tissue Retractors">
-                        Surgical Scalpels &amp; Retractors - HS 9018
-                      </option>
-                      <option value="Tungsten Carbide (TC) Needle Holders">
-                        Tungsten Carbide (TC) Needle Holders - HS 9018
-                      </option>
-                      <option value="Mayo & Metzenbaum Surgical Dissecting Scissors">
-                        Mayo &amp; Metzenbaum Dissecting Scissors - HS 9018
-                      </option>
-                    </optgroup>
+                    {SALT_CATEGORIES.map((sc) => (
+                      <optgroup key={sc.id} label={`${sc.code}: ${sc.label}`}>
+                        {SALT_CATALOG_ITEMS.filter((item) => item.categoryId === sc.id).map((item) => (
+                          <option key={item.id} value={`${item.id} — ${item.name}`}>
+                            {item.id}: {item.name} (HS {item.hsCode})
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    {ENABLE_VEGETABLES && (
+                      <optgroup label="Fresh Agricultural Produce">
+                        <option value="Fresh Whole White Garlic (NARC-G1 Export Grade)">
+                          Fresh White Garlic (NARC-G1 Bulbs) - HS 0703
+                        </option>
+                        <option value="Fresh Ginger Rhizomes (Export Grade)">
+                          Fresh Ginger Rhizomes (Washed / Unwashed) - HS 0910
+                        </option>
+                      </optgroup>
+                    )}
+                    {ENABLE_SURGICAL && (
+                      <optgroup label="Surgical & Dental Instruments">
+                        <option value="Orthopedic & Dental Extraction Tool Sets">
+                          Orthopedic &amp; Dental Extraction Tool Sets - HS 9018
+                        </option>
+                      </optgroup>
+                    )}
                   </select>
                 </div>
 
@@ -302,15 +285,14 @@ COMMERCIAL TERMS:
                       <option value="5 x 20ft FCL (125 MT)">5 x 20ft FCL (125 Metric Tons)</option>
                       <option value="10 x 20ft FCL (250 MT)">10 x 20ft FCL (250 Metric Tons)</option>
                     </optgroup>
-                    <optgroup label="40ft High Cube & Reefer Containers (Produce / Volumetric)">
-                      <option value="1 x 40ft Reefer FCL (26 MT)">1 x 40ft Reefer FCL (26 MT Produce)</option>
-                      <option value="2 x 40ft Reefer FCL (52 MT)">2 x 40ft Reefer FCL (52 MT Produce)</option>
+                    <optgroup label="40ft High Cube Containers (Salt Lamps & Cartons)">
                       <option value="1 x 40ft High Cube FCL">1 x 40ft High Cube FCL (Lamps / Cartons)</option>
                       <option value="2 x 40ft High Cube FCL">2 x 40ft High Cube FCL (Salt Decor)</option>
                     </optgroup>
-                    <optgroup label="Air Cargo & Trial Evaluation">
-                      <option value="Commercial Air Cargo (2,000 kg)">Commercial Air Cargo (Perishables / Surgical)</option>
-                      <option value="Trial Evaluation Pallet (1 MT)">Trial Evaluation Pallet (1 MT Starter)</option>
+                    <optgroup label="LCL / Trial & Air Freight">
+                      <option value="5 Metric Tons (LCL / Consolidated)">5 Metric Tons (Standard Edible / Lick MOQ)</option>
+                      <option value="200 Pieces (Salt Lamps MOQ)">200 Pieces (Crafted Salt Lamps MOQ)</option>
+                      <option value="Air Freight Sample / Express Order">Air Freight on Request</option>
                     </optgroup>
                   </select>
                 </div>
@@ -327,7 +309,7 @@ COMMERCIAL TERMS:
                   </div>
                   <div className="flex justify-between">
                     <span>Quality Testing:</span>
-                    <span className="text-slate-200 font-medium">SGS / DPP Phyto / COA Included</span>
+                    <span className="text-slate-200 font-medium">SGS / Intertek / COA Available</span>
                   </div>
                 </div>
 

@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, CERTIFICATIONS_LIST } from '../../data/company';
 import { PageView } from '../../types';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
+import { SALT_CATEGORIES } from '../../data/saltCatalog';
 
 interface AboutPageProps {
   onNavigate: (page: PageView, categorySlug?: string) => void;
@@ -35,7 +37,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               About Utility Home Exports
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              A premier Pakistani export house (Head Office: Jhelum, Pakistan), delivering authentic Himalayan Pink Salt, fresh agricultural produce, and precision surgical &amp; dental instruments to international buyers worldwide under government-audited compliance.
+              {SITE_CONFIG.isSaltOnlyMode
+                ? 'A premier Pakistani salt export house (Head Office: Jhelum, Pakistan), delivering 36 authentic Khewra Himalayan Pink, Snow White, Black (Kala Namak), Animal Lick, Crafted Lamp, and Spa & Specialty salt products worldwide under government-audited compliance.'
+                : 'A premier Pakistani export house (Head Office: Jhelum, Pakistan), delivering authentic Himalayan Pink Salt, fresh agricultural produce, and precision surgical & dental instruments to international buyers worldwide under government-audited compliance.'}
             </p>
           </div>
         </div>
@@ -100,7 +104,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </h3>
             <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs space-y-1 font-mono text-emerald-900">
               <div><strong>Status:</strong> 100% Halal Certified Production</div>
-              <div><strong>Scope:</strong> Edible Salt &amp; Agricultural Produce</div>
+              <div><strong>Scope:</strong> {SITE_CONFIG.isSaltOnlyMode ? 'Edible Himalayan, White & Black Salt' : 'Edible Salt & Agricultural Produce'}</div>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Fully compliant with international Halal food safety management systems, certifying complete freedom from cross-contamination, animal derivatives, and synthetic chemical additives.
@@ -109,81 +113,116 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         </div>
 
-        {/* 3 Core Export Categories Overview */}
+        {/* Core Export Operations Overview */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
               Direct Supply Infrastructure
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-['Space_Grotesk'] text-slate-900 mt-1">
-              Our 3 Core Export Operations
+              {SITE_CONFIG.isSaltOnlyMode
+                ? 'Our 6 Core Salt Export Lines'
+                : 'Our Core Export Operations'}
             </h2>
             <p className="text-sm text-slate-600 mt-2 max-w-2xl">
-              Utility Home Exports operates specialized processing hubs across Punjab’s primary industrial and agrarian corridors:
+              {SITE_CONFIG.isSaltOnlyMode
+                ? 'Direct from Khewra Salt Mine in Punjab, Pakistan — Utility Home Exports processes, grades, carves, and packages 36 distinct export SKUs across six dedicated salt divisions:'
+                : 'Utility Home Exports operates specialized processing hubs across Punjab’s primary industrial and agrarian corridors:'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            {/* Division 1 */}
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold text-sm">
-                01
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
-                Himalayan Pink Salt Products
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Quarried from the subterranean Khewra salt beds. Products include food-grade edible table &amp; grinder salt, gourmet cooking tiles, hand-carved ambient salt lamps, animal lick blocks, and spa bath salts.
-              </p>
-              <button
-                onClick={() => onNavigate('category', 'himalayan-pink-salt')}
-                className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 pt-1 cursor-pointer"
-              >
-                <span>View Salt Catalog</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+          {SITE_CONFIG.isSaltOnlyMode ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+              {SALT_CATEGORIES.map((cat, idx) => (
+                <div key={cat.id} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold text-sm">
+                      0{idx + 1}
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
+                      {cat.label}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {cat.description}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => onNavigate('category', 'himalayan-pink-salt')}
+                    className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 pt-1 cursor-pointer"
+                  >
+                    <span>Explore Salt Catalog</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
             </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              {/* Division 1 */}
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold text-sm">
+                  01
+                </div>
+                <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
+                  Himalayan Pink Salt Products
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Quarried from the subterranean Khewra salt beds. Products include food-grade edible table &amp; grinder salt, gourmet cooking tiles, hand-carved ambient salt lamps, animal lick blocks, and spa bath salts.
+                </p>
+                <button
+                  onClick={() => onNavigate('category', 'himalayan-pink-salt')}
+                  className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 pt-1 cursor-pointer"
+                >
+                  <span>View Salt Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
 
-            {/* Division 2 */}
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
-                02
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
-                Fresh Agricultural Produce
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Direct farm harvests from Jhelum, Okara, and the Punjab river basins. Specializing in NARC-G1 garlic, bold ginger rhizomes, export red onions, Dutch potatoes, fresh turnips, and hot green/red chillies.
-              </p>
-              <button
-                onClick={() => onNavigate('vegetables')}
-                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 pt-1 cursor-pointer"
-              >
-                <span>View Produce Catalog</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+              {/* Division 2 */}
+              {ENABLE_VEGETABLES && (
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
+                    02
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
+                    Fresh Agricultural Produce
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Direct farm harvests from Jhelum, Okara, and the Punjab river basins. Specializing in NARC-G1 garlic, bold ginger rhizomes, export red onions, Dutch potatoes, fresh turnips, and hot green/red chillies.
+                  </p>
+                  <button
+                    onClick={() => onNavigate('vegetables')}
+                    className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 pt-1 cursor-pointer"
+                  >
+                    <span>View Produce Catalog</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
 
-            {/* Division 3 */}
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-sm">
-                03
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
-                Surgical &amp; Dental Instruments
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Crafted in Sialkot and Jhelum from premium medical-grade AISI 420 stainless steel. Complete product lines for dental extraction, orthopedic sets, hemostatic forceps, scalpel retractors, and TC needle holders.
-              </p>
-              <button
-                onClick={() => onNavigate('category', 'surgical-instruments')}
-                className="text-xs font-bold text-sky-700 hover:text-sky-800 flex items-center gap-1 pt-1 cursor-pointer"
-              >
-                <span>View Surgical Catalog</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              {/* Division 3 */}
+              {ENABLE_SURGICAL && (
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-sm">
+                    03
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 font-['Space_Grotesk']">
+                    Surgical &amp; Dental Instruments
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Crafted in Sialkot and Jhelum from premium medical-grade AISI 420 stainless steel. Complete product lines for dental extraction, orthopedic sets, hemostatic forceps, scalpel retractors, and TC needle holders.
+                  </p>
+                  <button
+                    onClick={() => onNavigate('category', 'surgical-instruments')}
+                    className="text-xs font-bold text-sky-700 hover:text-sky-800 flex items-center gap-1 pt-1 cursor-pointer"
+                  >
+                    <span>View Surgical Catalog</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
-          </div>
+          )}
         </div>
 
         {/* Corporate Contact & Leadership Desk */}

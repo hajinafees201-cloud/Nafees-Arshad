@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { PageView } from '../../types';
 import { COMPANY_INFO } from '../../data/company';
+import { SITE_CONFIG } from '../../config/siteConfig';
 
 interface SEOProps {
   currentPage: PageView;
@@ -20,14 +21,27 @@ const SITE_ORIGIN = 'https://www.utilityexport.com';
 const BRAND_NAME = COMPANY_INFO?.name || 'Utility Home Exports';
 
 const PAGE_METADATA: Record<string, PageMeta> = {
-  home: {
-    title: 'Utility Home | Himalayan Pink Salt, Produce & Cutlery Exporter',
-    description: 'Direct B2B exporter from Pakistan supplying Himalayan pink salt, fresh vegetables, citrus, cutlery, and surgical instruments to global buyers.',
-    keywords: 'Pakistan exporter, Himalayan pink salt supplier, fresh vegetables exporter Pakistan, citrus exporter Pakistan, cutlery exporter Pakistan, surgical instruments exporter Pakistan, B2B supplier Pakistan',
-    canonicalPath: '/',
-    ogImage: '/images/pink_salt_banner.jpg',
-    schemaType: 'Corporation'
-  },
+  home: SITE_CONFIG.isSaltOnlyMode
+    ? {
+        title: 'Utility Home Exports | Himalayan Pink, White & Black Salt Exporter Pakistan',
+        description:
+          'Direct B2B salt exporter from Khewra, Pakistan supplying 36 distinct Himalayan pink salt, snow white salt, Kala Namak black salt, animal lick blocks, crafted salt lamps, and spa salt products worldwide.',
+        keywords:
+          'Himalayan pink salt exporter Pakistan, Khewra rock salt supplier, snow white salt wholesale, black salt Kala Namak exporter, animal salt lick blocks, Himalayan salt lamps wholesale, private label salt Pakistan',
+        canonicalPath: '/',
+        ogImage: '/images/pink_salt_banner.jpg',
+        schemaType: 'Corporation'
+      }
+    : {
+        title: 'Utility Home | Himalayan Pink Salt, Produce & Surgical Exporter',
+        description:
+          'Direct B2B exporter from Pakistan supplying Himalayan pink salt, fresh vegetables, citrus, and surgical instruments to global buyers.',
+        keywords:
+          'Pakistan exporter, Himalayan pink salt supplier, fresh vegetables exporter Pakistan, citrus exporter Pakistan, surgical instruments exporter Pakistan, B2B supplier Pakistan',
+        canonicalPath: '/',
+        ogImage: '/images/pink_salt_banner.jpg',
+        schemaType: 'Corporation'
+      },
   'category:himalayan-pink-salt': {
     title: 'Wholesale Himalayan Pink Salt Exporter | Utility Home',
     description: 'Bulk Khewra Himalayan pink salt from Pakistan: fine & coarse edible salt, salt lamps, animal licks, tiles, and spa salt for wholesale & private label.',
@@ -69,9 +83,11 @@ const PAGE_METADATA: Record<string, PageMeta> = {
     schemaType: 'Product'
   },
   about: {
-    title: 'About Utility Home Exports | Pakistan B2B Exporter',
-    description: 'Learn about Utility Home Exports in Jhelum, Pakistan—sourcing Himalayan pink salt, fresh produce, citrus, cutlery, and surgical instruments for global B2B trade.',
-    keywords: 'Utility Home Exports about, Pakistan export company Jhelum, B2B exporter Pakistan',
+    title: 'About Utility Home Exports | Pakistan Salt Exporter',
+    description: SITE_CONFIG.isSaltOnlyMode
+      ? 'Learn about Utility Home Exports in Jhelum, Pakistan—direct exporter of 36 Khewra Himalayan pink, snow white, black salt, animal lick blocks, salt lamps, and spa salt products for global B2B trade.'
+      : 'Learn about Utility Home Exports in Jhelum, Pakistan—sourcing Himalayan pink salt, fresh produce, citrus, and surgical instruments for global B2B trade.',
+    keywords: 'Utility Home Exports about, Pakistan salt export company Jhelum, Khewra salt exporter Pakistan',
     canonicalPath: '/about',
     ogImage: '/images/pink_salt_banner.jpg',
     schemaType: 'Organization'
