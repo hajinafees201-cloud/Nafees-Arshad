@@ -150,9 +150,6 @@ const DEFAULT_PACKAGING = 'Custom OEM / Private Label / Export Cartons or Bags (
 const DEFAULT_CERT_GENERAL = 'Electrical Safety (for Lamps) / Quality & Food Standards (Negotiable on Request)';
 
 export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
-  // =========================================================
-  // Category A: Edible Pink Salt (6 Items)
-  // =========================================================
   {
     id: 'SL-01',
     name: 'Himalayan Pink Salt Extra Fine Powder',
@@ -172,7 +169,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Extra Fine · 0–0.5mm (40–100 Mesh)',
     colorTheme: 'pink-light',
     shapeType: 'powder-mound-pink',
-    imageUrl: '/images/sl-01.JFIF',
+    imageUrl: '/images/sl-01.webp',
   },
   {
     id: 'SL-02',
@@ -194,7 +191,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Fine Table · 0.5–1.0mm',
     colorTheme: 'pink-rose',
     shapeType: 'table-bowl-pink',
-    imageUrl: '/images/sl-02.JFIF',
+    imageUrl: '/images/sl-02.jfif',
   },
   {
     id: 'SL-03',
@@ -215,7 +212,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Granular · 1–3mm',
     colorTheme: 'pink-coral',
     shapeType: 'granular-scoop-pink',
-    imageUrl: '/images/sl-03.JFIF',
+    imageUrl: '/images/sl-03.jfif',
   },
   {
     id: 'SL-04',
@@ -237,7 +234,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Coarse · 3–5mm',
     colorTheme: 'pink-amber',
     shapeType: 'coarse-crystals-pink',
-    imageUrl: '/images/sl-04.JFIF',
+    imageUrl: '/images/sl-04.jfif',
   },
   {
     id: 'SL-05',
@@ -258,7 +255,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Grinder Cut · 2–6mm',
     colorTheme: 'pink-rose',
     shapeType: 'grinder-chunks-pink',
-    imageUrl: '/images/sl-05.JFIF',
+    imageUrl: '/images/sl-05.jfif',
   },
   {
     id: 'SL-06',
@@ -279,12 +276,8 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Select Gourmet · 2–8mm',
     colorTheme: 'pink-deep',
     shapeType: 'gourmet-slate-pink',
-    imageUrl: '/images/sl-06.JFIF',
+    imageUrl: '/images/sl-06.jfif',
   },
-
-  // =========================================================
-  // Category B: Snow White Salt (5 Items)
-  // =========================================================
   {
     id: 'SL-07',
     name: 'Snow White Salt Extra Fine Powder',
@@ -391,10 +384,6 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     shapeType: 'cubic-high-purity-white',
     imageUrl: '/images/sl-11.png',
   },
-
-  // =========================================================
-  // Category C: Black Salt / Kala Namak (4 Items)
-  // =========================================================
   {
     id: 'SL-12',
     name: 'Black Salt (Kala Namak) Fine Powder',
@@ -436,7 +425,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Granular · 1–3mm',
     colorTheme: 'black-plum',
     shapeType: 'granular-stone-black',
-    imageUrl: '/images/sl-13.JFIF',
+    imageUrl: '/images/sl-13.jfif',
   },
   {
     id: 'SL-14',
@@ -457,7 +446,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Crushed · 10–35mm',
     colorTheme: 'black-obsidian',
     shapeType: 'crushed-chunks-black',
-    imageUrl: '/images/sl-14.JFIF',
+    imageUrl: '/images/sl-14.jfif',
   },
   {
     id: 'SL-15',
@@ -478,12 +467,8 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Whole Lumps · 40–150mm',
     colorTheme: 'black-obsidian',
     shapeType: 'raw-lumps-black',
-    imageUrl: '/images/sl-15.JFIF',
+    imageUrl: '/images/sl-15.jfif',
   },
-
-  // =========================================================
-  // Category D: Animal Lick Salt (8 Items)
-  // =========================================================
   {
     id: 'SL-16',
     name: 'Small Natural Animal Lick Salt (1–2 kg)',
@@ -503,7 +488,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Natural Rock · 1–2 kg / pc',
     colorTheme: 'pink-rose',
     shapeType: 'lick-small-natural',
-    imageUrl: '/images/sl-16.JFIF',
+    imageUrl: '/images/sl-16.jfif',
   },
   {
     id: 'SL-17',
@@ -525,7 +510,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Natural Rock · 3–5 kg / pc',
     colorTheme: 'pink-coral',
     shapeType: 'lick-medium-natural',
-    imageUrl: '/images/sl-17.JFIF',
+    imageUrl: '/images/sl-17.jfif',
   },
   {
     id: 'SL-18',
@@ -546,7 +531,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Heavy Rock · 6–10 kg / pc',
     colorTheme: 'pink-deep',
     shapeType: 'lick-heavy-boulder',
-    imageUrl: '/images/sl-18.JFIF',
+    imageUrl: '/images/sl-18.jfif',
   },
   {
     id: 'SL-19',
@@ -568,7 +553,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Drilled + Rope · 2–5 kg',
     colorTheme: 'pink-amber',
     shapeType: 'lick-rope-drilled',
-    imageUrl: '/images/sl-19.JFIF',
+    imageUrl: '/images/sl-19.jfif',
   },
   {
     id: 'SL-20',
@@ -589,7 +574,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Pressed Cylinder · 2–5 kg',
     colorTheme: 'pink-rose',
     shapeType: 'lick-cylindrical-pressed',
-    imageUrl: '/images/sl-20.JFIF',
+    imageUrl: '/images/sl-20.jfif',
   },
   {
     id: 'SL-21',
@@ -610,7 +595,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Sawn Cube · 2–10 kg',
     colorTheme: 'pink-light',
     shapeType: 'lick-square-cut',
-    imageUrl: '/images/sl-21.JFIF',
+    imageUrl: '/images/sl-21.jfif',
   },
   {
     id: 'SL-22',
@@ -631,7 +616,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Fortified Block · 5–10 kg',
     colorTheme: 'mineral-terracotta',
     shapeType: 'lick-mineral-enriched',
-    imageUrl: '/images/sl-22.JFIF',
+    imageUrl: '/images/sl-22.jfif',
   },
   {
     id: 'SL-23',
@@ -652,12 +637,8 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Equine & Pet · 0.5–3 kg',
     colorTheme: 'dual-pink-white',
     shapeType: 'lick-horse-pet-stone',
-    imageUrl: '/images/sl-23.JFIF',
+    imageUrl: '/images/sl-23.jfif',
   },
-
-  // =========================================================
-  // Category E: Salt Lamps & Crafted Decor (7 Items)
-  // =========================================================
   {
     id: 'SL-24',
     name: 'Natural Rough Himalayan Salt Lamp',
@@ -678,7 +659,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Natural Rough · 2–10 kg',
     colorTheme: 'lamp-glow-amber',
     shapeType: 'lamp-natural-rough',
-    imageUrl: '/images/sl-24.JFIF',
+    imageUrl: '/images/sl-24.jfif',
   },
   {
     id: 'SL-25',
@@ -700,7 +681,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Hand-Carved Artisan · 2–4 kg',
     colorTheme: 'lamp-glow-gold',
     shapeType: 'lamp-pigeon-shaped',
-    imageUrl: '/images/sl-25.JFIF',
+    imageUrl: '/images/sl-25.jfif',
   },
   {
     id: 'SL-26',
@@ -721,7 +702,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Pyramid / Sphere · 2–5 kg',
     colorTheme: 'lamp-glow-rose',
     shapeType: 'lamp-pyramid-sphere',
-    imageUrl: '/images/sl-26.JFIF',
+    imageUrl: '/images/sl-26.jfif',
   },
   {
     id: 'SL-27',
@@ -742,7 +723,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Metal Basket + Chunks · 3–5 kg',
     colorTheme: 'lamp-glow-fire',
     shapeType: 'lamp-fire-bowl-basket',
-    imageUrl: '/images/sl-27.JFIF',
+    imageUrl: '/images/sl-27.jfif',
   },
   {
     id: 'SL-28',
@@ -763,7 +744,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Custom Sculpted · 2–6 kg',
     colorTheme: 'lamp-glow-amber',
     shapeType: 'lamp-carved-fluted',
-    imageUrl: '/images/sl-28.JFIF',
+    imageUrl: '/images/sl-28.jfif',
   },
   {
     id: 'SL-29',
@@ -784,7 +765,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Single / Trio Sets · 0.6–1.2 kg',
     colorTheme: 'lamp-glow-rose',
     shapeType: 'lamp-tealight-holders',
-    imageUrl: '/images/sl-29.JFIF',
+    imageUrl: '/images/sl-29.jfif',
   },
   {
     id: 'SL-30',
@@ -805,12 +786,8 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Display Pieces · 1–12 kg',
     colorTheme: 'dual-pink-white',
     shapeType: 'decor-rock-sculpture',
-    imageUrl: '/images/sl-30.JFIF',
+    imageUrl: '/images/sl-30.jfif',
   },
-
-  // =========================================================
-  // Category F: Spa, Wellness & Specialty Salt (6 Items)
-  // =========================================================
   {
     id: 'SL-31',
     name: 'Himalayan Bath Salt Crystals',
@@ -830,7 +807,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Spa Soak · 2–5mm & 5–10mm',
     colorTheme: 'pink-rose',
     shapeType: 'spa-bath-crystals',
-    imageUrl: '/images/sl-31.JFIF',
+    imageUrl: '/images/sl-31.jfif',
   },
   {
     id: 'SL-32',
@@ -851,7 +828,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Cosmetic Fine · 0.3–1.2mm',
     colorTheme: 'pink-light',
     shapeType: 'spa-scrub-jar',
-    imageUrl: '/images/sl-32.JFIF',
+    imageUrl: '/images/sl-32.jfif',
   },
   {
     id: 'SL-33',
@@ -872,7 +849,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Polished Oval / Round Stones',
     colorTheme: 'pink-coral',
     shapeType: 'spa-massage-pebbles',
-    imageUrl: '/images/sl-33.JFIF',
+    imageUrl: '/images/sl-33.jfif',
   },
   {
     id: 'SL-34',
@@ -894,7 +871,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: '8"×12"×1.5" / Custom Cut',
     colorTheme: 'pink-amber',
     shapeType: 'specialty-cooking-slab',
-    imageUrl: '/images/sl-34.JFIF',
+    imageUrl: '/images/sl-34.jfif',
   },
   {
     id: 'SL-35',
@@ -915,7 +892,7 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: '8"×4"×2" / Smooth & Chiseled',
     colorTheme: 'lamp-glow-rose',
     shapeType: 'specialty-wall-brick',
-    imageUrl: '/images/sl-35.JFIF',
+    imageUrl: '/images/sl-35.jfif',
   },
   {
     id: 'SL-36',
@@ -936,6 +913,6 @@ export const SALT_CATALOG_ITEMS: SaltCatalogItem[] = [
     grainDetail: 'Bulk Industrial · 25kg / 1 MT FIBC',
     colorTheme: 'industrial-mix',
     shapeType: 'specialty-industrial-bulk',
-    imageUrl: '/images/sl-36.JFIF',
+    imageUrl: '/images/sl-36.jfif',
   },
 ];
