@@ -17,7 +17,7 @@ import { COMPANY_INFO } from '../../data/company';
 import { PageView, RfqCartItem } from '../../types';
 import { Logo } from '../common/Logo';
 import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG, isCategorySlugEnabled } from '../../config/siteConfig';
-import { SALT_CATEGORIES } from '../../data/saltCatalog';
+import { SALT_CATEGORIES, SaltCategoryId } from '../../data/saltCatalog';
 
 interface NavbarProps {
   currentPage: PageView;
@@ -25,6 +25,7 @@ interface NavbarProps {
   onNavigate: (page: PageView, categorySlug?: string) => void;
   rfqItems: RfqCartItem[];
   onOpenRfqDrawer: () => void;
+  onSelectSaltCategory?: (catId: SaltCategoryId | 'all') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -33,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   rfqItems,
   onOpenRfqDrawer,
+  onSelectSaltCategory,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
@@ -161,6 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         onClick={() => {
                           setProductsDropdownOpen(false);
+                          onSelectSaltCategory?.('all');
                           onNavigate('category', 'himalayan-pink-salt');
                         }}
                         className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-orange-700 hover:bg-orange-50 flex items-center justify-between cursor-pointer"
@@ -173,6 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={sc.id}
                           onClick={() => {
                             setProductsDropdownOpen(false);
+                            onSelectSaltCategory?.(sc.id);
                             onNavigate('category', 'himalayan-pink-salt');
                             setTimeout(() => {
                               document.getElementById('salt-catalog')?.scrollIntoView({ behavior: 'smooth' });

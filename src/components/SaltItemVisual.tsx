@@ -2,11 +2,12 @@ import React, { useState, useMemo, useId, useEffect } from 'react';
 import { SaltCatalogItem } from '../data/saltCatalog';
 
 const PNG_SALT_IDS = new Set(['sl-07', 'sl-08', 'sl-09', 'sl-10', 'sl-11', 'sl-12']);
+const WEBP_SALT_IDS = new Set(['sl-01']);
 
 function getLocalSaltImagePath(item: SaltCatalogItem): string {
   if (item.imageUrl) return item.imageUrl;
   const slug = item.id.toLowerCase();
-  const ext = PNG_SALT_IDS.has(slug) ? 'png' : 'JFIF';
+  const ext = WEBP_SALT_IDS.has(slug) ? 'webp' : PNG_SALT_IDS.has(slug) ? 'png' : 'jfif';
   return `/images/${slug}.${ext}`;
 }
 

@@ -1,19 +1,52 @@
-import { Category } from '../types';
+import { Category, ProductVariant } from '../types';
+import { SALT_CATALOG_ITEMS } from './saltCatalog';
+
+const SALT_VARIANTS_36: ProductVariant[] = SALT_CATALOG_ITEMS.map((item) => ({
+  id: item.id,
+  name: `${item.id} — ${item.name}`,
+  categorySlug: 'himalayan-pink-salt',
+  subcategory: item.categoryId,
+  tagline: `${item.category} · ${item.grainDetail}`,
+  description: item.summary,
+  hsCode: item.hsCode,
+  moq: item.moq,
+  grainSizes: [item.grainDetail],
+  colorGrades: [item.division],
+  certifications: [item.certifications],
+  packagingOptions: [item.brandPackaging],
+  containerStuffing: {
+    twentyFtFcl: '24–27 MT (Floor or Pallet Loaded)',
+    fortyFtFcl: '26 MT (Weight-restricted sea corridors)',
+    palletized: '20 to 24 ISPM-15 Pallets per 20ft Container',
+  },
+  keySpecs: [
+    { label: 'SKU', value: item.id },
+    { label: 'Origin', value: item.origin },
+    { label: 'Grade / Size', value: item.grainDetail },
+    { label: 'Incoterms', value: item.incoterms },
+  ],
+  applications: [
+    'Bulk B2B industrial & wholesale import',
+    'Custom OEM / Private Label retail packaging',
+    'Direct Khewra quarry-to-port export supply',
+  ],
+  imageUrl: item.imageUrl || `/images/${item.id.toLowerCase()}.jfif`,
+}));
 
 export const CATEGORIES: Category[] = [
   {
     id: 'cat-himalayan-salt',
     slug: 'himalayan-pink-salt',
-    title: 'Himalayan Pink Salt Products',
-    subtitle: '100% Raw, Ancient Mineral Salt Sourced from the Khewra Foothills of the Himalayas',
+    title: 'Himalayan Pink, White & Black Salt Products',
+    subtitle: '36 Standardized Khewra Salt SKUs (SL-01 to SL-36) Across 6 Export Categories',
     status: 'active',
-    badgeLabel: 'Core Export Line 1 · Active',
-    shortDescription: 'Unrefined, unpolluted, and mineral-dense crystal salt excavated directly from centuries-old subterranean rock veins. Supplied in food-grade edible crystals, cooking tiles, handcrafted lamps, and equestrian blocks.',
-    fullDescription: 'Utility Home Exports operates direct quarry-to-port supply pipelines for authentic Himalayan Pink Salt from the legendary Khewra mineral corridor in Punjab, Pakistan. Formed over 250 million years ago, our mineral salt is naturally free of modern microplastics and chemical bleaches. We execute multi-stage optical sorting, metal detection, and laboratory chemical analysis to satisfy stringent European, North American, and GCC import compliance standards.',
+    badgeLabel: 'Core Export Line 1 · 36 SKUs Active',
+    shortDescription: 'Unrefined, mineral-dense crystal salt excavated directly from the Khewra Salt Mine across 6 categories: Edible Pink, Snow White, Black Salt (Kala Namak), Animal Lick, Crafted Lamps, and Spa & Specialty Salt.',
+    fullDescription: 'Utility Home Exports operates direct quarry-to-port supply pipelines for authentic Himalayan Rock Salt from the legendary Khewra mineral corridor in Punjab, Pakistan. Covering 36 standardized SKUs (SL-01 through SL-36) across Edible Pink Salt, Snow White Salt, Black Salt (Kala Namak), Animal Lick Salt, Salt Lamps & Crafted Decor, and Spa, Wellness & Specialty Salt, we execute multi-stage optical sorting, metal detection, and laboratory chemical analysis to satisfy stringent international compliance standards.',
     heroImage: '/images/pink_salt_banner.jpg',
-    origin: 'Salt Range / Khewra Formation, Punjab, Pakistan',
+    origin: 'Khewra Salt Mine, Punjab, Pakistan',
     exportPorts: ['Port Qasim (PKBQM)', 'Karachi Port (PKKHI)'],
-    leadTime: '10–14 Days to Port of Loading',
+    leadTime: '18–28 Days after Order Confirmation',
     capacity: '1,500+ Metric Tons / Month',
     certifications: ['ISO 9001:2015', 'ISO 22000 (HACCP)', 'FDA Registered', 'Official Halal Certified', 'Kosher Certified', 'GMP Standard'],
     packagingTypes: [
@@ -48,217 +81,7 @@ export const CATEGORIES: Category[] = [
       { parameter: 'Water Insoluble Matter', result: '0.18%', standard: 'Max 0.25%' },
       { parameter: 'Heavy Metals (Pb, Cd, As)', result: 'Non-Detectable (< 0.01 ppm)', standard: 'FDA / EU Food Safety Compliant' }
     ],
-    variants: [
-      {
-        id: 'salt-edible-fine-coarse',
-        name: 'Edible Himalayan Pink Salt (Fine & Coarse)',
-        categorySlug: 'himalayan-pink-salt',
-        subcategory: 'edible',
-        tagline: 'Premium Food-Grade Natural Crystal Salt for Retail, Horeca & Food Processing',
-        description: 'Triple-washed, optically sorted, and precision-milled edible pink crystal salt. Completely free from anti-caking additives, bleaching chemicals, and microplastics. Available in extra fine powder, table grain, medium grind, and coarse grinder crystals.',
-        hsCode: '2501.00.90',
-        moq: '1 x 20ft FCL (Approx. 24–27 Metric Tons)',
-        grainSizes: [
-          'Extra Fine (0.1mm - 0.5mm) · Table / Baking',
-          'Fine Table Salt (0.5mm - 1.0mm) · Seasoning',
-          'Medium Grain (1.0mm - 2.5mm) · Pre-grinder / Rubs',
-          'Coarse Crystal (2.5mm - 5.0mm) · Glass Grinder Refills'
-        ],
-        colorGrades: ['Light Pink / Peach', 'Classic Medium Pink', 'Dark Rose / Ruby Crystal'],
-        certifications: ['HACCP', 'ISO 22000', 'FDA Registered', 'Halal Certified', 'Kosher Certified'],
-        packagingOptions: [
-          '25 kg Multi-Wall PP Bags with PE liner',
-          '50 kg Export Woven Sacks',
-          '1000 kg FIBC Big Bags on Pallets',
-          'Retail 500g / 1kg Standup Pouches (OEM Brand)'
-        ],
-        containerStuffing: {
-          twentyFtFcl: '27 MT (Floor Loaded) or 24 MT (Palletized)',
-          fortyFtFcl: '26 MT (Weight-restricted sea corridors)',
-          palletized: '20 to 24 Pallets per 20ft Container'
-        },
-        keySpecs: [
-          { label: 'Purity (NaCl)', value: '≥ 98.7%' },
-          { label: 'Moisture', value: '≤ 0.15%' },
-          { label: 'Additives', value: 'Zero (No E535 / E536 Anti-caking agents)' },
-          { label: 'Shelf Life', value: 'Indefinite (stored dry)' }
-        ],
-        applications: [
-          'Direct table salt and gourmet retail lines',
-          'Artisan bakeries and organic snack manufacturing',
-          'Meat curing and brining industries',
-          'Spice blends and dry seasoning formulations'
-        ],
-        imageUrl: '/images/pink_salt_edible.jpg'
-      },
-      {
-        id: 'salt-lamps-decor',
-        name: 'Handcrafted Himalayan Salt Lamps & Decor',
-        categorySlug: 'himalayan-pink-salt',
-        subcategory: 'decor',
-        tagline: 'Authentic Carved Rock Salt Lamps with Certified Electrical Assemblies',
-        description: 'Authentic solid rock salt extracted by master artisans and hollowed to house gentle illuminating bulbs. When warmed, these crystalline sculptures release hygroscopic wellness ambience. Supplied with customized export electrical fittings (UL, CE, UKCA, SAA certified cords and dimmers).',
-        hsCode: '9405.29.00 / 9405.20',
-        moq: '500 Pieces or Mixed 20ft Container Load',
-        grainSizes: [
-          'Natural Rough Cut: 2–3kg, 3–5kg, 5–7kg, 7–10kg, 10–15kg',
-          'Geometric Shapes: Sphere, Pyramid, Cube, Cylinder',
-          'Fire Bowls with Loose Salt Chunks (includes 8-12 rock crystals)',
-          'USB Mini Desktop Lamps with Color-Changing LED'
-        ],
-        colorGrades: ['Warm Amber / Deep Orange', 'Rose Pink Glow', 'White Calcite (Rare)'],
-        certifications: ['CE Electrical', 'UL / cUL Listed', 'RoHS Compliant', 'ISPM-15 Wood Base'],
-        packagingOptions: [
-          'Individual 5-ply Corrugated Gift Box with Drop-Tested EPE Foam',
-          'Master Shipping Cartons (4 to 6 units per carton)',
-          'Custom Barcode, SKU label, and multilingual user manual inclusion',
-          'Palletized and stretch-wrapped for maritime stability'
-        ],
-        containerStuffing: {
-          twentyFtFcl: 'Approx. 4,500 – 6,000 units (depending on weight mix)',
-          fortyFtFcl: 'Approx. 8,000 – 11,000 units in master cartons',
-          palletized: 'Custom stacked by carton dimensions'
-        },
-        keySpecs: [
-          { label: 'Base Material', value: 'Polished Rosewood / Neem Wood (Treated)' },
-          { label: 'Electricals', value: 'CE, UL, SAA, UKCA certified cables & dimmer switches' },
-          { label: 'Bulb Standard', value: '15W / 25W E14 / E12 heat-generating tungsten bulb' },
-          { label: 'Weight Tolerances', value: '± 5% per certified weight tier' }
-        ],
-        applications: [
-          'High-volume home decor & gift retail chains',
-          'Holistic wellness boutiques & yoga studios',
-          'E-commerce fulfillment & private-brand dropshipping',
-          'Hospitality lighting & luxury spa lounges'
-        ],
-        imageUrl: '/images/himalayan_salt_lamp.jpg'
-      },
-      {
-        id: 'salt-cooking-tiles',
-        name: 'Himalayan Salt Cooking Tiles, Slabs & Bricks',
-        categorySlug: 'himalayan-pink-salt',
-        subcategory: 'tiles',
-        tagline: 'High-Density Gourmet Salt Slabs for Grilling, Searing & Spa Wall Construction',
-        description: 'Precision-cut crystalline salt slabs quarried from solid rock veins without fractures or chemical binders. Withstands extreme cooking temperatures up to 450°C (800°F) for table grilling, chilled sushi serving, and architectural speleotherapy wall installations.',
-        hsCode: '2501.00.90 / 6802.99',
-        moq: '1,000 Units or Combined Container Load',
-        grainSizes: [
-          'Standard Slab: 8" x 4" x 2" (20 x 10 x 5 cm) · 2.5 kg',
-          'Chef Searing Tile: 8" x 8" x 2" (20 x 20 x 5 cm) · 5.0 kg',
-          'Large Grilling Block: 12" x 8" x 2" (30 x 20 x 5 cm) · 7.5 kg',
-          'Architectural Brick: 8" x 4" x 2.5" with 1-side smooth polish'
-        ],
-        colorGrades: ['Translucent Peach', 'Marbled Pink-Amber', 'Deep Ruby Veined'],
-        certifications: ['Food Contact Safe (FDA / EU)', 'Halal Certified', 'ISPM-15 Wooden Crates'],
-        packagingOptions: [
-          'Individual Shrink Wrap with Foam Corner Protectors',
-          'Corrugated Display Inner Box with Steel Wire Rack Option',
-          'Reinforced Master Wooden Crates (ISPM-15 Heat Treated)'
-        ],
-        containerStuffing: {
-          twentyFtFcl: 'Approx. 24–26 MT (Floor or Pallet Loaded)',
-          fortyFtFcl: '26 MT (Weight ceiling restricted)',
-          palletized: '20 to 22 Heavy Pallets with strap banding'
-        },
-        keySpecs: [
-          { label: 'Thermal Resistance', value: '-20°C to +450°C (-4°F to +800°F)' },
-          { label: 'Surface Finish', value: 'Precision cut diamond wire saw; smooth planar sides' },
-          { label: 'Density', value: '2.16 g/cm³ solid compact mineral' },
-          { label: 'Purity', value: '100% natural sodium chloride crystal' }
-        ],
-        applications: [
-          'High-end culinary gourmet & BBQ hardware brands',
-          'Restaurant tabletop live searing & cold sashimi platters',
-          'Halotherapy salt cave & luxury sauna architectural walls',
-          'Premium culinary gifting & holiday cookware sets'
-        ],
-        imageUrl: '/images/pink_salt_banner.jpg'
-      },
-      {
-        id: 'salt-animal-licks',
-        name: 'Natural Animal & Livestock Salt Lick Blocks',
-        categorySlug: 'himalayan-pink-salt',
-        subcategory: 'animal',
-        tagline: '100% Compressed & Solid Rock Salt Licks for Cattle, Equine & Wildlife',
-        description: 'Hard-rock mineral salt blocks carved with center-drilled holes and weather-resistant natural jute/hemp hanging ropes. Unlike soft man-made pressed salt bricks that dissolve in rain, rock salt blocks withstand harsh pastoral conditions and provide livestock with vital trace minerals that stimulate appetite and hydration.',
-        hsCode: '2501.00.10',
-        moq: '1 x 20ft FCL (Approx. 24–27 Metric Tons)',
-        grainSizes: [
-          '1.0 kg - 1.5 kg (Small block with rope)',
-          '2.0 kg - 2.5 kg (Standard equestrian size with rope)',
-          '3.0 kg - 3.5 kg (Pasture cattle size with rope)',
-          '4.0 kg - 5.0 kg (Heavy livestock / game reserve block)'
-        ],
-        colorGrades: ['Natural Pinkish-Red Rock (High Iron & Trace Minerals)'],
-        certifications: ['Phytosanitary Certified', 'Non-GMO Feed Grade', 'Free of Chemical Binders'],
-        packagingOptions: [
-          'Shrink-wrapped individual blocks with color label',
-          'Master cartons (e.g. 6 x 2.5kg or 4 x 5kg blocks per box)',
-          'Heavy-duty master wooden crates or palletized master cartons',
-          'Private label hangtags and barcodes for agricultural distributors'
-        ],
-        containerStuffing: {
-          twentyFtFcl: '24–27 Metric Tons (Approx. 10,000 to 12,000 blocks)',
-          fortyFtFcl: '26 MT (Weight ceiling restricted)',
-          palletized: '20 to 22 Pallets with water-repellent shroud'
-        },
-        keySpecs: [
-          { label: 'Hardness', value: 'Solid subterranean rock (Rain-resistant)' },
-          { label: 'Hole & Rope', value: 'Pre-drilled with heavy untreated hemp/jute rope' },
-          { label: 'Mineral Matrix', value: 'Natural Sodium, Calcium, Magnesium, Potassium, Iron' },
-          { label: 'Chemicals', value: '100% Chemical-free, no glue or artificial binders' }
-        ],
-        applications: [
-          'Dairy farms and feedlot beef cattle operations',
-          'Thoroughbred horse stables and equestrian centers',
-          'Sheep, goat, and camel husbandry across arid regions',
-          'Wildlife management reserves and hunting stations'
-        ],
-        imageUrl: '/images/himalayan_salt_lick.jpg'
-      },
-      {
-        id: 'salt-bath-spa',
-        name: 'Therapeutic Bath, Spa & Cosmetic Pink Salt',
-        categorySlug: 'himalayan-pink-salt',
-        subcategory: 'spa',
-        tagline: 'Mineral-Rich Crystal Soak Salts for Spa Formulations & Personal Care',
-        description: 'Selected crystalline salt harvested from deep subterranean strata, washed in purified brine, and sorted for skin-softening cosmetic purity. Rich in magnesium, potassium, and calcium, this salt is the premier base for aromatherapy bath soaks, body scrubs, foot baths, and halotherapy salt caves.',
-        hsCode: '3307.30.00 / 2501.00',
-        moq: '5 Metric Tons (or combined with edible salt FCL)',
-        grainSizes: [
-          'Fine Scrub Powder (0.2mm - 0.6mm) · Exfoliants & Bar Soaps',
-          'Medium Bath Crystal (1.0mm - 3.0mm) · Tub Soaks & Jars',
-          'Coarse Rock Crystals (3.0mm - 8.0mm) · Spa Pedicures & Displays',
-          'Custom Scent-Infused or Herb-Blended Crystals upon request'
-        ],
-        colorGrades: ['Pure Rose', 'Deep Ruby/Amber', 'Translucent White Crystal'],
-        certifications: ['Cosmetic Grade GMP', 'ISO 9001:2015', 'FDA Voluntary Cosmetic Reg'],
-        packagingOptions: [
-          '25kg Double-Layered PP Bags with Hermetic Seal',
-          'Retail 500g, 1kg, 2kg Standup Matte Pouches with Zip',
-          'PET / Glass Cosmetic Jars with Aluminium Caps (Custom OEM)',
-          '1,000kg Bulk Big Bags for Cosmetic Chemical Formulators'
-        ],
-        containerStuffing: {
-          twentyFtFcl: '24–27 Metric Tons',
-          fortyFtFcl: '26 MT',
-          palletized: '24 Pallets with tamper-evident film'
-        },
-        keySpecs: [
-          { label: 'Heavy Metals', value: 'Zero detectable contaminants (Cosmetic compliant)' },
-          { label: 'Microbiological', value: 'Sterile rock origin, zero pathogens' },
-          { label: 'Solubility', value: 'Complete dissolution in warm bath water' },
-          { label: 'Fragrance Absorption', value: 'High porosity for essential oils carrier' }
-        ],
-        applications: [
-          'Luxury bath salts and aromatherapy product brands',
-          'Spas, thermal resorts, and wellness sanctuaries',
-          'Body scrub, exfoliator, and handmade soap manufacturers',
-          'Commercial halotherapy rooms and wellness salt caves'
-        ],
-        imageUrl: '/images/himalayan_bath_salt.jpg'
-      }
-    ],
+    variants: SALT_VARIANTS_36,
     faqs: [
       {
         question: 'What is the minimum order quantity (MOQ) for Himalayan Pink Salt exports?',

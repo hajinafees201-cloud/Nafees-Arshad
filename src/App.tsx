@@ -24,8 +24,8 @@ import { Check, CheckCircle2 } from 'lucide-react';
 import { WhatsAppFloatingButton } from './components/common/WhatsAppFloatingButton';
 import { CustomerReviewsSection } from './components/home/CustomerReviewsSection';
 import { SEO } from './components/common/SEO';
-import { ENABLE_SURGICAL, ENABLE_VEGETABLES, isCategorySlugEnabled } from './config/siteConfig';
-import { SaltCatalogItem } from './data/saltCatalog';
+import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG, isCategorySlugEnabled } from './config/siteConfig';
+import { SALT_CATALOG_ITEMS, SaltCatalogItem, SaltCategoryId } from './data/saltCatalog';
 import { SaltSpecificationModal } from './components/catalog/SaltSpecificationModal';
 
 const getStateFromPath = (pathname: string): { page: PageView; slug: string } => {
@@ -78,17 +78,18 @@ export default function App() {
   const initialState = getStateFromPath(window.location.pathname);
   const [currentPage, setCurrentPage] = useState<PageView>(initialState.page);
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string>(initialState.slug);
+  const [selectedSaltCategory, setSelectedSaltCategory] = useState<SaltCategoryId | 'all'>('all');
 
   // RFQ Basket state
   const [rfqItems, setRfqItems] = useState<RfqCartItem[]>([
     {
-      variantId: 'salt-edible-fine-coarse',
-      variantName: 'Edible Himalayan Pink Salt (Fine & Coarse)',
-      categoryName: 'Himalayan Pink Salt',
-      hsCode: '2501.00.90',
+      variantId: SALT_CATALOG_ITEMS[1].id,
+      variantName: `${SALT_CATALOG_ITEMS[1].id} — ${SALT_CATALOG_ITEMS[1].name}`,
+      categoryName: SALT_CATALOG_ITEMS[1].category,
+      hsCode: SALT_CATALOG_ITEMS[1].hsCode,
       quantity: 1,
       unit: '20ft FCL Containers',
-      packagingPreference: '25kg Multi-Wall PP Bags with PE liner',
+      packagingPreference: SALT_CATALOG_ITEMS[1].brandPackaging,
       targetIncoterm: 'CIF',
       destinationPort: 'Rotterdam (NLRTM)'
     }
@@ -259,6 +260,10 @@ export default function App() {
   };
 
   const handleAddDefaultProduct = () => {
+    if (SITE_CONFIG.isSaltOnlyMode) {
+      handleAddSaltItemToCart(SALT_CATALOG_ITEMS[1]);
+      return;
+    }
     const defaultProduct = CATEGORIES[0].variants[0];
     if (defaultProduct) {
       handleAddToCart(defaultProduct);
@@ -293,6 +298,7 @@ export default function App() {
         onNavigate={handleNavigate}
         rfqItems={rfqItems}
         onOpenRfqDrawer={() => setIsRfqDrawerOpen(true)}
+        onSelectSaltCategory={setSelectedSaltCategory}
       />
 
       {/* Page Body Views */}
@@ -330,6 +336,7 @@ export default function App() {
             onInquireDirectly={handleInquireDirectly}
             onSelectSaltItem={(item) => setSelectedSaltItem(item)}
             onInquireSaltItem={handleInquireSaltItem}
+            initialSaltCategory={selectedSaltCategory}
           />
         )}
 
@@ -362,7 +369,7 @@ export default function App() {
       </main>
 
       {/* Global Footer */}
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onSelectSaltCategory={setSelectedSaltCategory} />
 
       {/* Interactive RFQ Basket Drawer */}
       <RfqDrawer

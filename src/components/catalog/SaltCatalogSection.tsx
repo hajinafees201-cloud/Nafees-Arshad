@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, X, ArrowRight, Eye } from 'lucide-react';
 import {
   SALT_CATALOG_ITEMS,
@@ -29,6 +29,10 @@ export const SaltCatalogSection: React.FC<SaltCatalogSectionProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<SaltCategoryId | 'all'>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setSelectedCategory(initialCategory);
+  }, [initialCategory]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: SALT_CATALOG_ITEMS.length };

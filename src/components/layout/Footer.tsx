@@ -18,13 +18,14 @@ import { COMPANY_INFO, CERTIFICATIONS_LIST } from '../../data/company';
 import { PageView } from '../../types';
 import { Logo } from '../common/Logo';
 import { SITE_CONFIG, isCategorySlugEnabled } from '../../config/siteConfig';
-import { SALT_CATEGORIES } from '../../data/saltCatalog';
+import { SALT_CATEGORIES, SaltCategoryId } from '../../data/saltCatalog';
 
 interface FooterProps {
   onNavigate: (page: PageView, categorySlug?: string) => void;
+  onSelectSaltCategory?: (catId: SaltCategoryId | 'all') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectSaltCategory }) => {
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
       
@@ -184,6 +185,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <li key={sc.id}>
                     <button
                       onClick={() => {
+                        onSelectSaltCategory?.(sc.id);
                         onNavigate('category', 'himalayan-pink-salt');
                         setTimeout(() => {
                           document.getElementById('salt-catalog')?.scrollIntoView({ behavior: 'smooth' });

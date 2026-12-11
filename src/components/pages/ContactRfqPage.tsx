@@ -22,6 +22,7 @@ import { DESTINATION_PORTS } from '../../data/catalog';
 import { COMPANY_INFO } from '../../data/company';
 import { FORM_ENDPOINTS } from '../../config/forms';
 import { ENABLE_SURGICAL, ENABLE_VEGETABLES, SITE_CONFIG } from '../../config/siteConfig';
+import { SALT_CATALOG_ITEMS, SALT_CATEGORIES, SaltCategoryId } from '../../data/saltCatalog';
 
 interface ContactRfqPageProps {
   initialProduct?: string;
@@ -34,8 +35,11 @@ export const ContactRfqPage: React.FC<ContactRfqPageProps> = ({
   initialPort = '',
   initialVolume = ''
 }) => {
+  const [saltFilterCat, setSaltFilterCat] = useState<SaltCategoryId | 'all'>('all');
   const [selectedVariants, setSelectedVariants] = useState<string[]>(
-    initialProduct ? [initialProduct] : ['Edible Himalayan Pink Salt (Fine Table 0.5-1.0mm)']
+    initialProduct
+      ? [initialProduct]
+      : [`${SALT_CATALOG_ITEMS[1].id} — ${SALT_CATALOG_ITEMS[1].name}`]
   );
   const [volume, setVolume] = useState<string>(initialVolume ? initialVolume.replace(/[^0-9]/g, '') || '25' : '25');
   const [volumeUnit, setVolumeUnit] = useState<string>('Metric Tons (MT)');
@@ -350,19 +354,42 @@ to ${businessEmail} within 12–24 business hours.
                       <span className="text-xs text-slate-500">Select one or more items</span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => setSaltFilterCat('all')}
+                        className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border cursor-pointer transition-colors ${
+                          saltFilterCat === 'all'
+                            ? 'bg-slate-900 text-white border-slate-900'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        All ({SALT_CATALOG_ITEMS.length})
+                      </button>
+                      {SALT_CATEGORIES.map((sc) => (
+                        <button
+                          key={sc.id}
+                          type="button"
+                          onClick={() => setSaltFilterCat(sc.id)}
+                          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border cursor-pointer transition-colors ${
+                            saltFilterCat === sc.id
+                              ? 'bg-orange-600 text-white border-orange-600'
+                              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                          }`}
+                        >
+                          {sc.shortLabel}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
                       {Array.from(
                         new Set([
                           ...(initialProduct ? [initialProduct] : []),
-                          // 1. Himalayan Salt Products (All 6 Categories)
-                          'Edible Himalayan Pink Salt (Fine Table 0.5-1.0mm)',
-                          'Edible Himalayan Pink Salt (Coarse Grinder 2.5-5.0mm)',
-                          'Snow White Salt (Fine, Coarse, Lumps & Crystal)',
-                          'Black Salt / Kala Namak (Powder, Granules & Lumps)',
-                          'Animal & Livestock Salt Lick Blocks (2.5-5kg with Rope)',
-                          'Handcrafted Himalayan Salt Lamps & Decor (2-10kg)',
-                          'Himalayan Salt Cooking Tiles, Slabs & Bricks',
-                          'Therapeutic Spa, Bath & Specialty Pink Crystals',
+                          // 1. All 36 Himalayan & Mineral Salt SKUs (SL-01 to SL-36)
+                          ...SALT_CATALOG_ITEMS.filter(
+                            (s) => saltFilterCat === 'all' || s.categoryId === saltFilterCat
+                          ).map((s) => `${s.id} — ${s.name}`),
                           // 2. Fresh Agricultural Produce (flag-gated)
                           ...(ENABLE_VEGETABLES
                             ? [

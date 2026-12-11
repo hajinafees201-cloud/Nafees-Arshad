@@ -25,7 +25,7 @@ import { PinkSaltCatalogModal } from '../catalog/PinkSaltCatalogModal';
 import { SurgicalCatalogModal } from '../catalog/SurgicalCatalogModal';
 import { downloadPinkSaltPdfCatalog } from '../../utils/generatePinkSaltPdf';
 import { downloadSurgicalPdfCatalog } from '../../utils/generateSurgicalPdf';
-import { SaltCatalogItem } from '../../data/saltCatalog';
+import { SaltCatalogItem, SaltCategoryId } from '../../data/saltCatalog';
 import { SaltCatalogSection } from '../catalog/SaltCatalogSection';
 import { ENABLE_SURGICAL, SITE_CONFIG } from '../../config/siteConfig';
 
@@ -37,6 +37,7 @@ interface CategoryPageProps {
   onInquireDirectly: (product: ProductVariant) => void;
   onSelectSaltItem?: (item: SaltCatalogItem) => void;
   onInquireSaltItem?: (item: SaltCatalogItem) => void;
+  initialSaltCategory?: SaltCategoryId | 'all';
 }
 
 export const CategoryPage: React.FC<CategoryPageProps> = ({
@@ -46,7 +47,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
   onAddToRfq,
   onInquireDirectly,
   onSelectSaltItem,
-  onInquireSaltItem
+  onInquireSaltItem,
+  initialSaltCategory = 'all',
 }) => {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
@@ -234,10 +236,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                 <span>Official Product Catalog &amp; Technical Dossier (PDF)</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold font-['Space_Grotesk'] text-white">
-                Himalayan Pink Salt Product Specifications &amp; Packaging Catalog
+                Complete 36-SKU Himalayan Salt Specifications &amp; Packaging Catalog
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Includes fine/coarse/granule crystals, handcrafted lamps, cooking slabs, Kraft paper window zipper pouches, 25kg PP bags, 1000kg FIBC jumbo bags, and certified chemical COA analysis (98.7% NaCl).
+                Covers all 6 categories (SL-01 to SL-36): Edible Pink, Snow White, Black Salt (Kala Namak), Animal Lick Blocks, Crafted Salt Lamps, and Spa &amp; Specialty Salt with 25kg/50kg PP bags, 1 MT FIBC jumbo bags, OEM pouches, and COA (98.7% NaCl).
               </p>
             </div>
 
@@ -301,8 +303,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
           <SaltCatalogSection
             onSelectItem={onSelectSaltItem}
             onInquireItem={onInquireSaltItem}
+            initialCategory={initialSaltCategory}
             compactHeader
-            sectionId="category-salt-catalog"
+            sectionId="salt-catalog"
           />
         ) : category.variants.length > 0 ? (
           <div className="space-y-8">
@@ -785,6 +788,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
       <PinkSaltCatalogModal
         isOpen={isPinkSaltCatalogOpen}
         onClose={() => setIsPinkSaltCatalogOpen(false)}
+        onSelectSaltItem={onSelectSaltItem}
+        onInquireSaltItem={onInquireSaltItem}
         onInquireDirectly={(prodName) => {
           const matched = category.variants.find((v) => v.name === prodName) || category.variants[0];
           if (matched) onInquireDirectly(matched);
