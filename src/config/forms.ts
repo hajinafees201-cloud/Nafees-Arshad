@@ -17,19 +17,19 @@ export const FORM_ENDPOINTS = {
    * 2. Corporate Contact Desk Endpoint
    * Dedicated to general business correspondence, partnership inquiries, and executive desk messages.
    */
-  contact: import.meta.env.VITE_FORMSPREE_CONTACT_ENDPOINT || 'https://formspree.io/f/xjkgnkqa',
+  contact: import.meta.env.VITE_FORMSPREE_CONTACT_ENDPOINT || 'https://formspree.io/f/mvkoqlja',
 
   /**
    * 3. Product Inquiries Endpoint
    * Dedicated to commodity-level inquiries (Fresh Produce/Vegetables, Himalayan Salt, Surgical Tools).
    */
-  inquiry: import.meta.env.VITE_FORMSPREE_INQUIRY_ENDPOINT || 'https://formspree.io/f/mrbeyeqe',
+  inquiry: import.meta.env.VITE_FORMSPREE_INQUIRY_ENDPOINT || 'https://formspree.io/f/mvkoqlja',
 
   /**
    * 4. International Buyer Reviews & Commercial Testimonials Endpoint
    * Dedicated to client verification, order rating, and feedback submissions.
    */
-  review: import.meta.env.VITE_FORMSPREE_REVIEW_ENDPOINT || 'https://formspree.io/f/xvoeykwa',
+  review: import.meta.env.VITE_FORMSPREE_REVIEW_ENDPOINT || 'https://formspree.io/f/mvkoqlja',
 } as const;
 
 export interface FormSubmissionResult {
