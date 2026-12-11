@@ -11,7 +11,7 @@ export const FORM_ENDPOINTS = {
    * 1. RFQ (Request for Quotation) Endpoint
    * Dedicated to container-load quotations, maritime freight estimates, and Proforma Invoices.
    */
-  rfq: import.meta.env.VITE_FORMSPREE_RFQ_ENDPOINT || 'https://formspree.io/f/mqaeovpq',
+  rfq: import.meta.env.VITE_FORMSPREE_RFQ_ENDPOINT || 'https://formspree.io/f/mvkoqlja',
 
   /**
    * 2. Corporate Contact Desk Endpoint
